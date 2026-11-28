@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 60
     steps:
       # The workspace above the repository, its scripts left uncompiled as the build runs none.
-      - uses: canmi21/canmi/.github/actions/workspace@main
+      - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
           path: monoflake/driver
       # The platform at its pin, both installs and cargo's cache, held by .github/actions/setup.

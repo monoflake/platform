@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: canmi21/canmi/.github/actions/workspace@main
+      - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
           path: monoflake/driver
           scripts: "true"
