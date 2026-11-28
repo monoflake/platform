@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   update:
-    uses: canmi21/canmi/.github/workflows/update-repository.yml@main
+    uses: canmi-labs/workspace/.github/workflows/update-repository.yml@main
     with:
       path: monoflake/machine
       nix: true

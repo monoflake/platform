@@ -1,5 +1,5 @@
 # The workspace this repository sits under, whose rules and linked configuration it takes.
-base = "https://github.com/canmi21/canmi.git"
+base = "https://github.com/canmi-labs/workspace.git"
 
 # What a push of it declares, read by the workspace's push, its docs/agents/pushing.md.
 [push]

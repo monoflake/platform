@@ -17,7 +17,7 @@ jobs:
       run:
         working-directory: repos/monoflake/machine
     steps:
-      - uses: canmi21/canmi/.github/actions/workspace@main
+      - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
           path: monoflake/machine
           nix: "true"
