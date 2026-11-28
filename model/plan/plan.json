@@ -2,6 +2,7 @@
 	"items": [
 		{
 			"id": "entry-storage-admission",
+			"defect": true,
 			"says": "monoflake/driver's entry admits the storage component from outside a binding's subnet on an app's provisional path, `Host {id}.b{binding}`, storage alone among components, so the organization's gateway reaches `/v1/storage/...`; provisional until monoflake/driver's draft RFC 3txyw decides how the entry tells the gateway's traffic from another's, thread fifth's step 4",
 			"holds": {
 				"owes": "monoflake/driver's RFC 3txyw decided, and the admission replaced by what it decides"
@@ -9,6 +10,7 @@
 		},
 		{
 			"id": "labels-before-made",
+			"defect": true,
 			"says": "A container made before a label it is read by was written carries none, as monoflake/driver's `driver.component` and `driver.sockets` from e13e6eb3: an old storage is not admitted by the entry and keeps a stale data.sock across a reboot until it is made again, and deploy sends nothing for a version already running, so a person retires and redeploys it; thread fifth's verification, finding a",
 			"holds": {
 				"owes": "a driver start or a deploy of the same version making again a container missing a label its kind writes, with a test of one made before it"
@@ -16,6 +18,7 @@
 		},
 		{
 			"id": "handover-reboot-both-start",
+			"defect": true,
 			"says": "A reboot during a handover, before the old container is removed, starts both storage containers, and the second one's prepare removes the first one's data.sock, so which serves depends on the order they are listed; the ground of the next slice's handover spec, monoflake/driver's model/protocol/handover.tla from thread fifth's step 10; thread fifth's verification, finding b",
 			"holds": {
 				"owes": "handover.tla modeling a crash between the new container's start and the old one's removal, and the restart keeping one storage serving, with a test"
@@ -23,6 +26,7 @@
 		},
 		{
 			"id": "storage-scope-row",
+			"defect": true,
 			"says": "The gateway reads the organization's storage as `{id}.b{binding}` from a value it is deployed with, as storage on a machine is deployed past the control, which holds no deployment or scope row of it; the control writes the reserved scope `storage` as the storage deployment's mount row once storage is deployed through a control, ending the gateway's value and the entry's admission",
 			"holds": {
 				"owes": "storage deployed through a control, its scope row written there"
@@ -30,6 +34,7 @@
 		},
 		{
 			"id": "slot-sockets-released",
+			"defect": true,
 			"says": "monoflake/driver keeps each deployment's object bucket slot sockets and fill.json until a deploy's delete reaches them; a released machine item or an ended binding leaves them, served again at the next start, and fill.json is written in place, so a crash mid-write leaves a slot unserved until a redeploy; found by thread fifth's second slice review",
 			"holds": {
 				"owes": "the sockets removed with a released item or an ended binding, and fill.json written by rename"
@@ -37,6 +42,7 @@
 		},
 		{
 			"id": "bucket-id-collision",
+			"defect": true,
 			"says": "deploy makes a bucket's id as the first 32 bits of BLAKE3 over the app id and the slot name, `code/tools/deploy/src/deploying.res`, with no check for another slot holding it, so two slots of one organization may share a bucket; about 1 percent near 9,300 buckets; found by thread fifth's second slice review",
 			"holds": {
 				"owes": "a deploy refused where another slot holds its bucket id, or a wider id"
@@ -44,6 +50,7 @@
 		},
 		{
 			"id": "storage-salt-rotation",
+			"defect": true,
 			"says": "deploy sends nothing to a storage already running its version, `running this version already`, so a rotated salt master never reaches a running storage until its bundle changes; found by thread fifth's second slice review",
 			"holds": {
 				"owes": "a storage deploy that compares or always hands its secrets"
@@ -51,6 +58,7 @@
 		},
 		{
 			"id": "runner-within-backoff",
+			"defect": true,
 			"says": "The local conform's samples take 30.5 s, about 25 s of it the deployments kind, whose 10 `within` steps retry from 100 ms doubling to 2 s in `code/tools/runner/src/run.res`, so each may overshoot readiness by up to about 2 s in both forms; a reading, not measured. First look when the runner is next touched: each step's time and tries in the runner's output, or one local run with a shorter longest delay",
 			"holds": {
 				"owes": "a measurement of where the deployments kind's time goes"
@@ -58,6 +66,7 @@
 		},
 		{
 			"id": "slot-socket-table",
+			"defect": true,
 			"says": "monoflake/driver's `machine/src/served/slot.rs` keeps each binding's socket task in a static table checked only by `is_finished`: a socket file deleted while its task runs is not bound again until the driver restarts, an aborted task leaves workerd's open connections served, to that binding alone, and each task holds the `Driver`, so a second one in one process serves nothing of its own; and a binding still on a decimal namespace whose last container is swept while its database stays gets a second socket at the hex path, the decimal one served until the driver restarts; found by thread fifth's step 2 review and its verification",
 			"holds": {
 				"owes": "a socket bound again when its file is gone, its connections ended with its item, and the table owned by the driver"
@@ -65,6 +74,7 @@
 		},
 		{
 			"id": "slot-database-contract",
+			"defect": true,
 			"says": "`env.database` on a machine, monoflake/driver's `machine/function/src/config/database.mjs`, offers `execute` alone, with no `rewind`, and a refusal reaches the function as the contract's reason in an error's message text; RFC ahcrp has it speak the database product's contract, one with the kind's, held to `execute` by thread fifth's bounds",
 			"holds": {
 				"owes": "every operation of the database contract and its refusal as a value the function reads"
@@ -72,6 +82,7 @@
 		},
 		{
 			"id": "bundle-bindings-checked",
+			"defect": true,
 			"says": "The control's and the gateway's tests, `code/products/control/tests/bindings/node.res` and `code/products/gateway/tests/bindings/node.res`, copy deploy's `Bundle.packed` signature by hand behind a raw import, so a labeled argument added or reordered there passes a config as `slots` with nothing failing",
 			"holds": {
 				"owes": "the copies typed from `code/tools/deploy/src/bundle.resi`"
@@ -79,6 +90,7 @@
 		},
 		{
 			"id": "bundle-slots-hash-test",
+			"defect": true,
 			"says": "deploy's `tests/bundle_test.res` case \"slots and functions leave the bundle's bytes as they were\" packs no slots or functions, while `bundle.resi` says the hash changes with the slots",
 			"holds": {
 				"owes": "a case packing slots and functions and seeing the hash change"
@@ -86,6 +98,7 @@
 		},
 		{
 			"id": "database-unasked-grace",
+			"defect": true,
 			"says": "A binding whose database is unasked and still in its grace, a week, cannot be given a new one: the driver fails a second database, `machine/src/listed.rs` \"the binding holds one database\", so deploy cannot fill a slot until the old one is swept; whether a list asks the same id again to take it back is a question of the management contract",
 			"holds": {
 				"owes": "a decision of the management contract on asking an unasked item again"
@@ -93,6 +106,7 @@
 		},
 		{
 			"id": "call-v2-credential",
+			"parked": true,
 			"says": "The call envelope's version 2 carries an optional `credential` at key 5, generated as a bump made once, RFC 6x8su",
 			"holds": {
 				"owes": "the new call form and its generated bump"
@@ -100,6 +114,7 @@
 		},
 		{
 			"id": "operator-role",
+			"parked": true,
 			"says": "`signed.res` gains an `operator` role certified by the root and held offline beside the root's, and docs/signed.md gains the two signatures, RFC 6x8su",
 			"holds": {
 				"owes": "the role and the table rows"
@@ -107,6 +122,7 @@
 		},
 		{
 			"id": "caller-gate",
+			"parked": true,
 			"says": "One gate in the control runs the fixed order of RFC 6x8su and answers `denied` on a missing or bad proof, never falling through to a weaker check, and moves the deployment grants' mint and revoke from the operator bearer to the signature",
 			"after": ["call-v2-credential", "operator-role"],
 			"holds": {
@@ -115,6 +131,7 @@
 		},
 		{
 			"id": "issuer-member-operation",
+			"parked": true,
 			"says": "The issuer gains a member operation beside `for_app`, exchanging an account credential taken once at an organization's control for that member's capabilities, RFC 6x8su",
 			"after": ["call-v2-credential"],
 			"holds": {
@@ -123,6 +140,7 @@
 		},
 		{
 			"id": "fill-interfaces",
+			"parked": true,
 			"says": "`fill.res` gains `interfaces`, held by the subset check and left out of `contracts.json`, and the runner's chain gains an account and the operator, RFCs 6x8su and p8e8k",
 			"after": ["operator-role"],
 			"holds": {
@@ -131,6 +149,7 @@
 		},
 		{
 			"id": "component-bench",
+			"parked": true,
 			"says": "A bench run starts a second driver from the driver's binary, deploys the component through `deployments.deploy`, runs the samples and removes everything the run made, RFC 9bq0y",
 			"holds": {
 				"owes": "the bench"
@@ -138,6 +157,7 @@
 		},
 		{
 			"id": "bench-chain-roles",
+			"parked": true,
 			"says": "The bench's run chain has the roles `issuer` and `bundle`, and the bench answers a bundle read from the case's grants, RFC 9bq0y",
 			"after": ["component-bench"],
 			"holds": {
@@ -146,6 +166,7 @@
 		},
 		{
 			"id": "component-deploy-path",
+			"parked": true,
 			"says": "The control has a path that deploys a component into a scope, drawing the id of a record of kind `component`, RFC y2xd3",
 			"after": ["component-bench"],
 			"holds": {
@@ -154,6 +175,7 @@
 		},
 		{
 			"id": "component-rehearsal",
+			"parked": true,
 			"says": "The Linux rehearsal of the machine fence, the container source-address check and the 60 second containerd outage runs on the test machine, RFC y2xd3",
 			"waits": "author",
 			"holds": {
@@ -162,6 +184,7 @@
 		},
 		{
 			"id": "kinds-label-and-components",
+			"parked": true,
 			"says": "An image declares its kinds in an image label and a component in its `metadata.json` once a builder for components lands, RFC emgxf",
 			"waits": "author",
 			"holds": {
@@ -170,6 +193,7 @@
 		},
 		{
 			"id": "domain-binding",
+			"parked": true,
 			"says": "A driver binds the domains its apps declare to the gateway's Worker by itself, replacing the hand-made binding, RFC oomwh",
 			"waits": "author",
 			"holds": {
@@ -187,6 +211,7 @@
 		},
 		{
 			"id": "footing-product",
+			"parked": true,
 			"says": "A footing product exists under `code/products/`, one instance per half, and no control writes SQL, the `?tables` scaffold gone, RFC 8yl4b",
 			"holds": {
 				"owes": "the product and the control reaching it"
@@ -194,6 +219,7 @@
 		},
 		{
 			"id": "footing-cursors",
+			"parked": true,
 			"says": "`footings.res` cursors `after` and `next` are opaque bytes, RFC 8yl4b",
 			"after": ["footing-product"],
 			"holds": {
@@ -202,6 +228,7 @@
 		},
 		{
 			"id": "footing-instances",
+			"parked": true,
 			"says": "The platform's footing instance is built in monoflake/cloud from this repository's code, and an organization's on the platform's own ground, RFC 8yl4b",
 			"after": ["footing-product"],
 			"holds": {
@@ -210,6 +237,7 @@
 		},
 		{
 			"id": "footing-judges-callers",
+			"parked": true,
 			"says": "The footing verifies the caller's chain, takes `sub`, and allows or refuses by the writers of `records.res` and the edges of `components.res`, answering `denied` otherwise, RFC jy0s5",
 			"after": ["footing-product"],
 			"holds": {
@@ -218,6 +246,7 @@
 		},
 		{
 			"id": "bench-judges-callers",
+			"parked": true,
 			"says": "The bench's footing stand-in checks callers the same way as the footing, RFCs jy0s5 and 9bq0y",
 			"after": ["component-bench", "footing-judges-callers"],
 			"holds": {
@@ -226,6 +255,7 @@
 		},
 		{
 			"id": "clock-contract",
+			"parked": true,
 			"says": "The clock contract, `set` and `describe`, is declared in the model with samples before code is cut, RFCs p6fg3 and fhg6w",
 			"holds": {
 				"owes": "the contract and samples written with the author's four decisions stand in lanes/clock, unlanded: registered, the samples check refuses its rows' field constraints and five codec refusals as read, and finds invalid and quota_exceeded met by no sample, so the runner needs field-constraint and clock-fixture support first: code/tools/runner/src/target/holding.res's kindOf (lines 11 to 17) maps no clock, its capacity (19 to 32) turns no row bound into fixture configuration and its given (63 to 70) answers Unoffered, and the model's management-capacity has no clock variant, which the samples checker reads at cases.res 294 to 298; then the four value limits become set's invalid behavior cases and the five codec refusals go"
@@ -233,6 +263,7 @@
 		},
 		{
 			"id": "machine-clock",
+			"parked": true,
 			"says": "driver(machine) answers `clock` with `set` and `describe`: a persisted table, due rows fired on start, a row deleted after a 2xx, RFC p6fg3",
 			"after": ["clock-contract"],
 			"holds": {
@@ -241,6 +272,7 @@
 		},
 		{
 			"id": "platform-clock",
+			"parked": true,
 			"says": "The platform above gets `?clock` through the compute product's delayed submit, which the control beneath fulfils on its binding's clock, RFCs p6fg3 and 49qyg",
 			"after": ["machine-clock"],
 			"holds": {
@@ -277,6 +309,7 @@
 		},
 		{
 			"id": "revision-by-pointer",
+			"parked": true,
 			"says": "A driver's `revision` reaches a conform snapshot through the signed pointer route, RFC s42ex",
 			"waits": "author",
 			"holds": {
@@ -285,6 +318,7 @@
 		},
 		{
 			"id": "footing-sql-generated",
+			"parked": true,
 			"says": "The footing's tables are defined once in the model, and a generator beside the envelope generator writes Drizzle's schema, the ReScript row types and the D1 migration SQL from it; Drizzle queries inside the footing alone, RFC 8dm81",
 			"after": ["footing-product"],
 			"holds": {
@@ -303,6 +337,7 @@
 		},
 		{
 			"id": "vendor-builds-repository",
+			"parked": true,
 			"says": "On a vendor that builds, the vendor builds and deploys a connected repository, and the platform through its driver only configures the project and syncs its env, without an artifact of ours",
 			"waits": "author",
 			"holds": {
@@ -311,6 +346,7 @@
 		},
 		{
 			"id": "github-app-deploys",
+			"parked": true,
 			"says": "On our own machines a GitHub App takes over what a workflow does now, deploying a repository on its webhooks as a vendor's integration does; what it does first stays open in the canmi/rfcs draft rpkku",
 			"waits": "author",
 			"holds": {
@@ -319,6 +355,7 @@
 		},
 		{
 			"id": "grant-mint-command",
+			"parked": true,
 			"says": "The operator mints and revokes a deployment grant by a tool or task of its own, the bearer shown once and never in a log, as the first real mint on A needs",
 			"after": ["control-deploy-grant"],
 			"holds": {
@@ -327,6 +364,7 @@
 		},
 		{
 			"id": "grant-review-lows",
+			"defect": true,
 			"says": "The low findings of the deployment grants' review are fixed or declined one by one",
 			"after": ["control-deploy-grant"],
 			"holds": {
@@ -354,6 +392,7 @@
 		},
 		{
 			"id": "window-in-envelope",
+			"parked": true,
 			"says": "The interface's version window is generated into the Envelope from model/protocol/window.res, and the control reads it there, holding no copy of its own",
 			"holds": {
 				"owes": "the generator's output and the control reading it"
@@ -361,6 +400,7 @@
 		},
 		{
 			"id": "storage-private-buckets",
+			"parked": true,
 			"says": "A private bucket and who may read one, the author's C10: today storage serves public buckets alone, every object under `/v1/storage/{bucket}/...` readable by anyone holding its address; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "a bucket declared private, its reads refused without the reader's right, and the rule of who holds that right decided"
@@ -368,6 +408,7 @@
 		},
 		{
 			"id": "storage-file-bucket",
+			"parked": true,
 			"says": "The file bucket beside the object bucket: uploads past 16 MiB, `publish`, and the S3 bridge, none of which the object bucket's five data operations give; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "the file bucket's contract decided and an upload past 16 MiB stored and read back"
@@ -375,6 +416,7 @@
 		},
 		{
 			"id": "storage-content-collection",
+			"parked": true,
 			"says": "Content no name holds is kept for good: deleting a name never deletes content, by the author's C9 answer for this slice, so storage grows by every replaced or deleted object; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "a collection of content no name holds, safe against a write racing it, its order in storage.tla"
@@ -382,6 +424,7 @@
 		},
 		{
 			"id": "storage-copies-placement",
+			"parked": true,
 			"says": "Storage keeps one copy of each content on the one machine it runs on, with no copies, placement across machines or repair of a lost copy; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "content held on more than one machine, placed by a rule, and a lost copy repaired from another"
@@ -389,6 +432,7 @@
 		},
 		{
 			"id": "storage-packed-sealed",
+			"parked": true,
 			"says": "Storage writes each content as it came: no `packed` bucket, no compression, and no sealing of content at rest; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "packing, compression and sealing decided and written, each with its read path"
@@ -396,6 +440,7 @@
 		},
 		{
 			"id": "storage-bucket-quotas",
+			"parked": true,
 			"says": "A bucket's size is bounded only by its binding's `object` item, 256 MiB, with no quota of its own per bucket or per app; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "a quota per bucket or app decided and refused past, beside the binding's item"
@@ -403,6 +448,7 @@
 		},
 		{
 			"id": "storage-bucket-control",
+			"parked": true,
 			"says": "A bucket is made by deploy on a machine, its id from the app and slot, never through a control, which keeps no bucket of an organization; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "the control making and listing an organization's buckets, deploy asking it"
@@ -410,6 +456,7 @@
 		},
 		{
 			"id": "storage-caller-capability",
+			"parked": true,
 			"says": "Storage trusts the forwarder's `Caller` header, the binding's identity standing for the caller's right to its bucket, where a capability the caller presents would prove it; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "a capability presented by the caller and checked by storage, the forwarder's header no longer the proof"
@@ -417,6 +464,7 @@
 		},
 		{
 			"id": "storage-cloudflare",
+			"parked": true,
 			"says": "Storage runs on a machine alone; driver(cloudflare) has no storage product and an app's object_bucket slot is filled only on a machine; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "storage deployed on Cloudflare and an app's slot reaching it there"
