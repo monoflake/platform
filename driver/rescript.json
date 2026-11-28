@@ -1,0 +1,14 @@
+{
+	"name": "@monoflake/driver",
+	"sources": [
+		{ "dir": "model", "subdirs": true },
+		{ "dir": "scripts" },
+		{ "dir": "scripts/install", "type": "dev" },
+		{ "dir": "scripts/tests", "subdirs": true, "type": "dev" },
+		{ "dir": ".github/release", "type": "dev" }
+	],
+	"dependencies": ["@monoflake/platform", "@monoflake/keys"],
+	"package-specs": [{ "module": "esmodule", "in-source": true }],
+	"suffix": ".res.mjs",
+	"warnings": { "number": "+4", "error": "+a" }
+}
