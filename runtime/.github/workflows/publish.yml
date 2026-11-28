@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 60
     steps:
       # The workspace above the repository, as it is checked out at home, whose mise.toml pins node.
-      - uses: canmi21/canmi/.github/actions/workspace@main
+      - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
           path: monoflake/runtime
           scripts: true
