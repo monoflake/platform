@@ -1,0 +1,345 @@
+/***
+ * `node .github/publish/publish.res.mjs [--dry-run]`, each runtime's version past the delay that no
+ * release here lists built once, pushed to Docker Hub and named in `dist/built.json`.
+ */
+let refuse = reason => {
+  Console.error(`publish: ${reason}`)
+  Host.exit(1)
+}
+
+/** Where a runtime's versions are read, npm's package per architecture or GitHub's releases. */
+type source = Npm(array<string>) | GitHub(string)
+
+/** Each runtime, its `ARG` prefix, where its versions are read, and the GitHub repository whose
+ * release of a version its notes link to. */
+type runtime = {name: string, prefix: string, source: source, upstream: string}
+
+let runtimes = [
+  {
+    name: "workerd",
+    prefix: "WORKERD",
+    source: Npm(["workerd-linux-64", "workerd-linux-arm64"]),
+    upstream: "cloudflare/workerd",
+  },
+  {
+    name: "wasmtime",
+    prefix: "WASMTIME",
+    source: GitHub("bytecodealliance/wasmtime"),
+    upstream: "bytecodealliance/wasmtime",
+  },
+]
+
+let root = Host.cwd()
+let dry = Host.argv->Array.includes("--dry-run")
+
+/** The Docker Hub account the images are pushed under, the author's own, RFC m7rkq. */
+let namespace = "canmi"
+let fetched = async (url, read) =>
+  switch await Host.fetch(url, {headers: dict{"user-agent": "monoflake-runtime"}}) {
+  | response if response->Host.ok => Ok(await read(response))
+  | response => Error(`${url} answered ${response->Host.status->Int.toString}`)
+  | exception JsExn(e) => Error(`${url}: ${e->JsExn.message->Option.getOr("not reached")}`)
+  }
+
+let sha256 = bytes => Host.createHash("sha256")->Host.update(bytes)->Host.digest("hex")
+
+let readFile = path =>
+  try Ok(Host.readFileSync(path)) catch {
+  | JsExn(e) => Error(`${path}: ${e->JsExn.message->Option.getOr("not read")}`)
+  }
+
+/** Each of `items` through `step` in turn, stopping at the first error. */
+let rec each = async (items, step, ~done=[]) =>
+  switch items {
+  | [] => Ok(done)
+  | _ =>
+    switch await step(items->Array.getUnsafe(0)) {
+    | Ok(value) => await each(items->Array.slice(~start=1), step, ~done=[...done, value])
+    | Error(why) => Error(why)
+    }
+  }
+
+/** What upstream published, and the bound npm's `latest` tag sets. */
+let published = async source =>
+  switch source {
+  | Npm(packages) =>
+    (
+      await each(packages, async name =>
+        (
+          await fetched(`https://registry.npmjs.org/@cloudflare/${name}`, Host.text)
+        )->Result.flatMap(Upstream.npm)
+      )
+    )->Result.map(documents => (
+      documents->Array.get(0)->Option.map(((latest, _)) => latest),
+      documents->Array.map(((_, list)) => list)->Upstream.everywhere,
+    ))
+  | GitHub(repo) =>
+    Released.fetched(~root, "releases", repo)
+    ->Result.flatMap(Upstream.github)
+    ->Result.map(list => (None, list))
+  }
+
+let shown = arg => arg->String.includes(" ") ? `'${arg}'` : arg
+
+/** A command printed with the variables it is given, then run unless the run is dry. */
+let run = (command, args, ~cwd=root, ~env=[]) => {
+  let given = env->Array.map(((key, value)) => `${key}=${shown(value)}`)
+  Console.log(`  $ ${[...given, command, ...args->Array.map(shown)]->Array.join(" ")}`)
+  let env = Dict.fromArray([...Host.env->Dict.toArray, ...env])
+  dry
+    ? Ok()
+    : switch Host.spawnSync(command, args, {cwd, stdio: "inherit", env}).status->Nullable.toOption {
+      | Some(0) => Ok()
+      | _ => Error(`${command} ${args->Array.slice(~start=0, ~end=2)->Array.join(" ")} failed`)
+      }
+}
+
+let architectures = (pin: Image.pin) =>
+  pin.fetched->Dict.keysToArray->Array.toSorted(String.compare)
+
+/** Each architecture's download of `version` and its SHA-256, the pinned hash held where the
+ * version is the pinned one. */
+let hashes = async ({name, prefix}, pin: Image.pin, version) =>
+  (
+    await each(architectures(pin), async architecture => {
+      let {hash, address}: Image.fetched = pin.fetched->Dict.getUnsafe(architecture)
+      let address = address->Image.at(~prefix, ~version)
+      switch await fetched(address, Host.arrayBuffer) {
+      | Ok(bytes) =>
+        let found = sha256(Uint8Array.fromBuffer(bytes))
+        Console.log(`  ${architecture} ${address}`)
+        Console.log(`    sha256 ${found}`)
+        version == pin.version && found != hash
+          ? Error(`${name} ${version} ${architecture} hashes to ${found}, not the pinned ${hash}`)
+          : Ok((architecture, found))
+      | Error(why) => Error(why)
+      }
+    })
+  )->Result.map(Dict.fromArray)
+
+/** The build arguments a version is built with, its number and each download's SHA-256. */
+let buildArgs = (prefix, version, hashes) =>
+  [
+    (`${prefix}_VERSION`, version),
+    ...hashes
+    ->Dict.toArray
+    ->Array.map(((architecture, hash)) => (
+      `${prefix}_SHA256_${architecture->String.toUpperCase}`,
+      hash,
+    )),
+  ]
+
+/** The digest a target's build pushed, as bake's metadata file records it under the target. */
+let digestOf = (path, name) =>
+  readFile(path)->Result.flatMap(text =>
+    switch JSON.parseOrThrow(text)
+    ->Upstream.field(name)
+    ->Option.flatMap(target => target->Upstream.text("containerimage.digest")) {
+    | Some(digest) => Ok(digest)
+    | None => Error(`${path} records no containerimage.digest`)
+    | exception JsExn(_) => Error(`${path} is not JSON`)
+    }
+  )
+
+/** A response read as JSON. */
+let json = async url =>
+  Released.fetched(~root, "json", url)->Result.flatMap(text =>
+    try Ok(JSON.parseOrThrow(text)) catch {
+    | JsExn(_) => Error(`${url} is not JSON`)
+    }
+  )
+
+/** The commit upstream's tag names, an annotated tag followed to the commit it points at. */
+let commitOf = async (repository, tag) => {
+  let object = found => found->Upstream.field("object")->Option.getOr(JSON.Encode.null)
+  let rec follow = async target =>
+    switch (target->Upstream.text("type"), target->Upstream.text("sha")) {
+    | (Some("commit"), Some(sha)) => Ok(sha)
+    | (Some("tag"), Some(sha)) =>
+      switch await json(`https://api.github.com/repos/${repository}/git/tags/${sha}`) {
+      | Ok(found) => await follow(object(found))
+      | Error(why) => Error(why)
+      }
+    | _ => Error(`${repository}'s ${tag} names no commit`)
+    }
+  switch await json(`https://api.github.com/repos/${repository}/git/ref/tags/${tag}`) {
+  | Ok(found) => await follow(object(found))
+  | Error(why) => Error(why)
+  }
+}
+
+/** The commit here a run builds, as the workflow names it, or the checkout's own. */
+let head = switch Host.env->Dict.get("GITHUB_SHA") {
+| Some(sha) => sha
+| None =>
+  switch Host.capture(
+    "git",
+    ["rev-parse", "HEAD"],
+    {cwd: root, encoding: "utf8"},
+  ).stdout->Nullable.toOption {
+  | Some(sha) => sha->String.trim
+  | None => "unknown"
+  }
+}
+
+/** Each architecture built once into its archive and its image pushed by digest, the image then
+ * tagged over both, and the version named as `built.json` names it. */
+let build = ({name, prefix}, pin, version, hashes, upstream: Image.upstream) => {
+  let out = `${root}/dist/${name}-${version}`
+  let image = `docker.io/${namespace}/${name}`
+  let archive = architecture => `${out}/${Image.archive(~runtime=name, ~version, ~architecture)}`
+  let metadata = architecture => `${out}/${architecture}.json`
+  let set = (key, value) => ["--set", `${name}.${key}=${value}`]
+  let args =
+    buildArgs(prefix, version, hashes)->Array.flatMap(((key, value)) => set(`args.${key}`, value))
+  if !dry {
+    Host.mkdirSync(out, {recursive: true})
+  }
+  architectures(pin)
+  ->Array.reduce(Ok(), (built, architecture) =>
+    built->Result.flatMap(() =>
+      run(
+        "docker",
+        [
+          "buildx",
+          "bake",
+          // Bake writes outside its own directory only where it is let, the archive's alone.
+          `--allow=fs.write=${out}`,
+          "--file",
+          "docker-bake.hcl",
+          "--provenance=false",
+          ...set("platform", `linux/${architecture}`),
+          ...args,
+          "--metadata-file",
+          metadata(architecture),
+          name,
+        ],
+        ~cwd=`${root}/images`,
+        ~env=[("ARCHIVE", archive(architecture)), ("IMAGE", image), ("VERSION", version)],
+      )
+    )
+  )
+  ->Result.flatMap(() =>
+    architectures(pin)->Array.reduce(Ok([]), (read, architecture) =>
+      read->Result.flatMap(
+        digests =>
+          (
+            dry ? Ok(`<${architecture} digest>`) : digestOf(metadata(architecture), name)
+          )->Result.map(digest => [...digests, (architecture, digest)]),
+      )
+    )
+  )
+  ->Result.flatMap(digests =>
+    run(
+      "docker",
+      Image.tagged(~image, ~version, digests->Array.map(((_, digest)) => digest)),
+    )->Result.map(() => digests)
+  )
+  ->Result.map(digests =>
+    Image.built(
+      ~runtime=name,
+      ~version,
+      ~commit=head,
+      ~upstream,
+      ~row=Image.row(~runtime=name, ~version, ~upstream, ~image=`${namespace}/${name}`),
+      digests->Array.map(((architecture, digest)): Image.archived => {
+        architecture,
+        path: `dist/${name}-${version}/${Image.archive(~runtime=name, ~version, ~architecture)}`,
+        digest,
+      }),
+    )
+  )
+}
+
+/** The version upstream released past the delay built, unless a release here lists it. */
+let publish = async (runtime, ~delay) => {
+  let {name, prefix, source, upstream} = runtime
+  let file = `images/${name}/Dockerfile`
+  switch readFile(file)->Result.flatMap(text => Image.read(text, ~prefix)) {
+  | Error(why) => Error(`${file}: ${why}`)
+  | Ok(pin) =>
+    switch await published(source) {
+    | Error(why) => Error(why)
+    | Ok((bound, list)) =>
+      let {take, held}: Upstream.chosen = Upstream.choose(list, ~bound?, ~delay, ~now=Date.now())
+      Console.log(`${name}:`)
+      Console.log(`  the Dockerfile pins ${pin.version}`)
+      if held != [] {
+        Console.log(
+          `  held back by minimumReleaseAge, ${delay->Int.toString} minutes: ${held->Array.join(
+              ", ",
+            )}`,
+        )
+      }
+      switch take {
+      | None =>
+        Console.log("  nothing past the delay")
+        Ok(None)
+      | Some(version) =>
+        switch Released.holds(~root, ~name, ~version) {
+        | Error(why) => Error(why)
+        | Ok(true) =>
+          Console.log(`  ${version}, released here already`)
+          Ok(None)
+        | Ok(false) =>
+          Console.log(`  ${version}, which no release here lists`)
+          let tag = `v${version}`
+          switch await commitOf(upstream, tag) {
+          | Error(why) => Error(why)
+          | Ok(commit) =>
+            Console.log(`  upstream's ${tag} is ${commit}`)
+            (await hashes(runtime, pin, version))
+            ->Result.flatMap(hashes =>
+              build(runtime, pin, version, hashes, {repository: upstream, tag, commit})
+            )
+            ->Result.map(built => Some(built))
+          }
+        }
+      }
+    }
+  }
+}
+
+let built = `${root}/dist/built.json`
+
+switch Host.argv->Array.slice(~start=2) {
+| [] | ["--dry-run"] =>
+  switch readFile("pnpm-workspace.yaml")->Result.flatMap(Upstream.delay) {
+  | Error(why) => refuse(`pnpm-workspace.yaml: ${why}`)
+  | Ok(delay) =>
+    // One runtime failing is its own, so the other is still built and named for release.
+    let outcomes =
+      (
+        await each(runtimes, async runtime => Ok((runtime.name, await publish(runtime, ~delay))))
+      )->Result.getOr([])
+    outcomes->Array.forEach(((name, outcome)) =>
+      switch outcome {
+      | Error(why) => Console.error(`publish: ${name}: ${why}`)
+      | Ok(_) => ()
+      }
+    )
+    let artifacts = outcomes->Array.filterMap(((_, outcome)) =>
+      switch outcome {
+      | Ok(Some(artifact)) => Some(artifact)
+      | Ok(None) | Error(_) => None
+      }
+    )
+    let document =
+      JSON.Encode.object(dict{"artifacts": JSON.Encode.array(artifacts)})->JSON.stringify(
+        ~space=2,
+      ) ++ "\n"
+    if dry {
+      Console.log(`would write dist/built.json naming ${artifacts->Array.length->Int.toString}`)
+    } else {
+      Host.mkdirSync(`${root}/dist`, {recursive: true})
+      Host.writeFileSync(built, document)
+      Console.log(`wrote dist/built.json naming ${artifacts->Array.length->Int.toString}`)
+    }
+    let failed =
+      outcomes->Array.filterMap(((name, outcome)) => Result.isError(outcome) ? Some(name) : None)
+    if failed != [] {
+      refuse(`not built: ${failed->Array.join(", ")}`)
+    }
+  }
+| _ => refuse("node .github/publish/publish.res.mjs [--dry-run]")
+}

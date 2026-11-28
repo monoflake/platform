@@ -1,0 +1,40 @@
+# The workspace this repository sits under, whose rules and linked configuration it takes.
+base = "https://github.com/canmi-labs/workspace.git"
+
+# What a push of it declares, read by the workspace's push, its docs/agents/pushing.md.
+[push]
+visibility = "public"
+
+# What the workspace's update moves here besides this repository's own task, its docs/toolchain.md.
+# What this repository exports and what it depends on, RFC 8q1af.
+[boundary]
+exports = ["runtime-image"]
+depends = []
+
+[update]
+packages = true
+actions = true
+images = true
+
+# The id space its docs/rfcs holds RFCs in, the workspace's scripts/rfcs reading it.
+[rfcs]
+ids = "monoflake"
+
+# Suffixes this repository alone tracks, formatted by nothing, the workspace's docs/lint-format.md.
+[format]
+unformatted = [".hcl"]
+
+# What the workspace's scripts/release takes, the built.json publish writes and the notes' columns.
+[release]
+built = "dist/built.json"
+columns = ["Runtime", "Version", "Commit", "Image"]
+
+# Where the project's own name is the user agent a request is told by among others', the
+# workspace's docs/naming.md.
+[[names.data]]
+file = ".github/publish/publish.res"
+spelled = ["monoflake-runtime"]
+
+[[names.data]]
+file = "scripts/pins.res"
+spelled = ["monoflake-runtime"]
