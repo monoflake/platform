@@ -16,8 +16,8 @@ the other by the tailnet's own lookup.
 **The tailnet is the fleet's management and fallback mesh, and carries no traffic steering but the
 base connector**, so it holds no App Connector for business traffic: a connector routes by the
 addresses it learns rather than by name, for every client that accepts routes, so it cannot hold
-precise rules. Steering belongs to egress, monoflake/egress. The one exception carries base traffic
-alone, RFC 4psyg, [the base connector](#the-base-connector).
+precise rules. Steering belongs to egress, monoflake/cloud's docs/egress.md. The one exception
+carries base traffic alone, RFC 4psyg, [the base connector](#the-base-connector).
 
 **No machine of the fleet advertises an exit node or a subnet route**, RFC 4psyg. The options stay,
 off by default, for a deployment that wants them.
