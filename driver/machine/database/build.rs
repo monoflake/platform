@@ -1,8 +1,8 @@
 //! The protocol's call timing values as constants.
 
 fn main() -> Result<(), String> {
-	const SOURCE: &str = include_str!("../../../platform/model/protocol/calls.json");
-	println!("cargo::rerun-if-changed=../../../platform/model/protocol/calls.json");
+	const SOURCE: &str = include_str!("../../../model/protocol/calls.json");
+	println!("cargo::rerun-if-changed=../../../model/protocol/calls.json");
 	let values: serde_json::Value = serde_json::from_str(SOURCE).map_err(|e| e.to_string())?;
 	let mut rust = format!("#[cfg(test)]\nconst SOURCE: &str = {SOURCE:?};\n");
 	for (key, name) in [

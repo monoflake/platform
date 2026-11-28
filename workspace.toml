@@ -9,11 +9,14 @@ visibility = "public"
 # docs/toolchain/dependencies.md.
 # What this repository exports and what it depends on, RFC 8q1af.
 [boundary]
-exports = ["contracts", "crates", "operator-tasks", "interface-overlap", "control-deploy-grant"]
+exports = ["contracts", "crates", "operator-tasks", "interface-overlap", "control-deploy-grant", "driver-archive", "driver-install", "machine-flake", "runtime-image"]
 depends = []
 
 [update]
 packages = true
+actions = true
+images = true
+releases = ["machine/system/containers/manifest.toml"]
 
 # The id space its docs/rfcs holds RFCs in, the workspace's scripts/rfcs reading it.
 [rfcs]
@@ -22,7 +25,11 @@ ids = "monoflake"
 # Suffixes this repository alone tracks, formatted by nothing, the workspace's
 # docs/toolchain/lint-format.md.
 [format]
-unformatted = [".sql", ".wit", ".jsonl"]
+unformatted = [".sql", ".wit", ".jsonl", ".capnp", ".jq", ".narinfo", ".patch", ".pub", ".sig", ".zst", ".hcl"]
+test_data = [
+	"driver/machine/management/tests/first/sys/fs/cgroup",
+	"driver/machine/management/tests/second/sys/fs/cgroup",
+]
 
 # Where the project's own name is data a format or a key derivation defines, and the vectors
 # repeating it, the workspace's docs/naming.md.
@@ -88,5 +95,128 @@ spelled = ["env.MONOFLAKE_REACHING", "MONOFLAKE_REACHING"]
 
 # The files the workspace's bump writes beside a package's own, which its check reads as touching
 # nothing where a change only raises this repository's own versions, scripts/workspace/touched.
+[[names.data]]
+file = "driver/machine/container/src/containers/wanted.rs"
+spelled = ["MONOFLAKE_FOOTING"]
+
+[[names.data]]
+file = "driver/machine/container/src/containers/secrets.rs"
+spelled = ["MONOFLAKE_FOOTING", "MONOFLAKE_"]
+
+[[names.data]]
+file = "driver/machine/function/src/lib.rs"
+spelled = ["MONOFLAKE_FOOTING"]
+
+[[names.data]]
+file = "driver/machine/container/tests/deploying.rs"
+spelled = ["MONOFLAKE_FOOTING", "MONOFLAKE_ROOT", "MONOFLAKE_CERTIFICATE", "MONOFLAKE_KEY", "MONOFLAKE_SIGNING_KEY"]
+
+[[names.data]]
+file = "driver/machine/container/tests/reaching.rs"
+spelled = ["MONOFLAKE_REACHING"]
+
+[[names.data]]
+file = "driver/machine/container/tests/bindings.rs"
+spelled = ["MONOFLAKE_REACHING"]
+
+[[names.data]]
+file = "driver/machine/function/tests/workerd/echo.capnp"
+spelled = ["MONOFLAKE_FOOTING"]
+
+[[names.data]]
+file = "driver/cloudflare/function/src/function.res"
+spelled = ["MONOFLAKE_FOOTING", "MONOFLAKE_", "MONOFLAKE_ROOT", "MONOFLAKE_KEY", "MONOFLAKE_CERTIFICATE", "MONOFLAKE_SIGNING_KEY"]
+
+[[names.data]]
+file = "driver/cloudflare/function/tests/cloudflare_test.res"
+spelled = ["MONOFLAKE_FOOTING"]
+
+[[names.data]]
+file = "driver/cloudflare/function/tests/function_test.res"
+spelled = ["MONOFLAKE_FOOTING", "MONOFLAKE_ROOT", "MONOFLAKE_KEY", "MONOFLAKE_CERTIFICATE", "MONOFLAKE_SIGNING_KEY", "MONOFLAKE_", "MONOFLAKEX", "monoflake_key"]
+
+[[names.data]]
+file = "driver/cloudflare/tests/deployments_test.res"
+spelled = ["MONOFLAKE_FOOTING"]
+
+[[names.data]]
+file = "driver/machine/container/src/containers/handed.rs"
+spelled = ["MONOFLAKE_", "MONOFLAKE_ROOT", "MONOFLAKE_KEY", "MONOFLAKE_CERTIFICATE", "MONOFLAKE_SIGNING_KEY", "MONOFLAKE_REACHING"]
+
+[[names.data]]
+file = "driver/machine/function/src/config.rs"
+spelled = ["MONOFLAKE_REACHING", "MONOFLAKE_ROOT", "MONOFLAKE_KEY", "MONOFLAKE_CERTIFICATE", "MONOFLAKE_SIGNING_KEY", "MONOFLAKE_"]
+
+[[names.data]]
+file = "driver/machine/function/tests/config.rs"
+spelled = ["MONOFLAKE_FOOTING", "MONOFLAKE_KEY", "MONOFLAKE_CERTIFICATE", "MONOFLAKE_REACHING"]
+
+[[names.data]]
+file = "driver/machine/function/tests/hosted.rs"
+spelled = ["MONOFLAKE_ROOT", "MONOFLAKE_SIGNING_KEY", "/MONOFLAKE_SIGNING_KEY", "MONOFLAKE_REACHING"]
+
+[[names.data]]
+file = "driver/machine/src/entry/one_id.rs"
+spelled = ["MONOFLAKE_REACHING"]
+
+[[names.data]]
+file = "runtime/.github/publish/publish.res"
+spelled = ["monoflake-runtime"]
+
+[[names.data]]
+file = "runtime/scripts/pins.res"
+spelled = ["monoflake-runtime"]
+
 [land]
-bumped = ["package.json", "Cargo.lock"]
+bumped = ["package.json", "Cargo.lock", "driver/package.json", "driver/Cargo.lock", "machine/package.json", "machine/Cargo.lock", "runtime/package.json"]
+
+# The repositories kept whole inside this one, each a root to the shape rule, the workspace's
+# docs/repos.md.
+[layout]
+parts = ["driver", "machine", "runtime"]
+
+# The driver and the runtimes each release apart, under tags of their own, the workspace's
+# docs/toolchain/releases.md.
+[release.driver]
+built = "driver/target/archives/built.json"
+columns = ["Driver", "Version", "Commit", "Architecture"]
+
+[release.runtime]
+built = "runtime/dist/built.json"
+columns = ["Runtime", "Version", "Commit", "Image"]
+
+# What a landing's roll reads beyond its defaults, the workspace's scripts/versions: the contracts
+# the driver serves, read in this repository, and what counts against each driver package.
+[versions]
+contracts = "model/contracts.json"
+
+[versions.counts]
+"driver/machine" = ["driver/Cargo.toml"]
+
+[versions.serves]
+"driver/machine" = ["management", "deployments", "object"]
+"driver/cloudflare/object" = ["object"]
+"driver/cloudflare/database" = ["database"]
+"driver/cloudflare/management" = ["management"]
+
+# Each part verified alone where a change touches it, `verify:<part>` in mise.toml; a change to the
+# platform's code reaches the driver built on it.
+[[check.touched]]
+paths = ["*", ".github/**", "code/**", "model/**", "tests/**", "vendor/**"]
+parts = ["platform", "driver"]
+
+[[check.touched]]
+paths = ["docs/**", "lib/**"]
+parts = ["platform"]
+
+[[check.touched]]
+paths = ["driver/**"]
+parts = ["driver"]
+
+[[check.touched]]
+paths = ["machine/**"]
+parts = ["machine"]
+
+[[check.touched]]
+paths = ["runtime/**"]
+parts = ["runtime"]

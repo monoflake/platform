@@ -8,6 +8,8 @@ members = [
 	"code/libs/envelope",
 	"code/tools/envelope-generator",
 ]
+# The driver and the machine keep workspaces and locks of their own.
+exclude = ["driver", "machine"]
 
 [workspace.package]
 edition = "2024"

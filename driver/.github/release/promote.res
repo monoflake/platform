@@ -30,8 +30,8 @@ let selected = (~repository, run) => {
     run
     ->Versioned.field("head_repository")
     ->Option.flatMap(value => value->Versioned.text("full_name"))
-  if run->Versioned.text("path") != Some(".github/workflows/build.yml") {
-    Error("the selected run is not build.yml")
+  if run->Versioned.text("path") != Some(".github/workflows/driver-build.yml") {
+    Error("the selected run is not driver-build.yml")
   } else if (
     run->Versioned.text("status") != Some("completed") ||
       run->Versioned.text("conclusion") != Some("success")
@@ -113,6 +113,10 @@ let checked = (~directory, ~version, ~hashes, ~files=readdirSync, ~digest=Versio
 let day = now =>
   now->Date.fromTime->Date.toISOString->String.slice(~start=0, ~end=10)->String.replaceAll("-", ".")
 
+/** The tag the driver's release of a day takes, its part's name before the day, as the
+ * workspace's release names a part's tags. */
+let dayTag = now => `driver-${day(now)}`
+
 /** A release not yet published has its tag set on the build's own commit, so the tag the release
  * then takes is not main at release time. A published release keeps the tag it has. */
 let tagged = (~repository, ~commit, ~tag, ~execute=output, ()) =>
@@ -157,7 +161,7 @@ let prepare = (
   (),
 ) => {
   if !RegExp.test(/^[1-9][0-9]*$/, run) {
-    Error("run must be a build.yml run id")
+    Error("run must be a driver-build.yml run id")
   } else {
     let api = path => execute("gh", ["api", `repos/${repository}/${path}`])
     let read = (~repository, ~commit, path) =>
@@ -178,19 +182,15 @@ let prepare = (
       ->Result.flatMap(json)
       ->Result.flatMap(comparison => merged(~commit, comparison))
     )
+    // The driver stands in the platform's repository, its paths under driver/, the contracts at
+    // the same commit.
     ->Result.flatMap(commit =>
-      read(~repository, ~commit, Inputs.setup)->Result.flatMap(setup =>
-        switch Inputs.platform(setup) {
-        | None => Error("the build source pins no platform commit")
-        | Some(platform) =>
-          metadata(
-            ~read=path =>
-              path == "model/contracts.json"
-                ? read(~repository="monoflake/platform", ~commit=platform, path)
-                : read(~repository, ~commit, path),
-            commit,
-          )
-        }
+      metadata(
+        ~read=path =>
+          path == "model/contracts.json"
+            ? read(~repository, ~commit, path)
+            : read(~repository, ~commit, `driver/${path}`),
+        commit,
       )
     )
     ->Result.flatMap(source => {
@@ -255,7 +255,7 @@ if Archive.isMain {
           appendFileSync(path, `ready=${ready ? "true" : "false"}\n`)
         )
         if ready {
-          switch tagged(~repository=Versioned.repository, ~commit, ~tag=day(Date.now()), ()) {
+          switch tagged(~repository=Versioned.repository, ~commit, ~tag=dayTag(Date.now()), ()) {
           | Error(why) => Versioned.refuse(why)
           | Ok() => ()
           }

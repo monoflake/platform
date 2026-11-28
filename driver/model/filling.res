@@ -14,11 +14,11 @@ let given: dict<Drivers.driver> =
   drivers->Array.map(((role, d)) => (role, Made.fill(d)))->Dict.fromArray
 
 /**
- * Each draft of this repository's `docs/rfcs/` by its id, which code waiting on it names as it
- * would an open row of the checklist.
+ * Each draft of the driver's RFCs, the platform's `docs/rfcs/driver/`, by its id, which code
+ * waiting on it names as it would an open row of the checklist.
  */
 let drafts = () => {
-  let rfcs = Base.url("../docs/rfcs/", importMetaUrl)
+  let rfcs = Base.url("../../docs/rfcs/driver/", importMetaUrl)
   let draftIn = (dir, file) =>
     file->String.endsWith(".md") &&
       Base.readFileSync(Base.urlIn(file, dir))->String.includes("\nstatus: draft\n")

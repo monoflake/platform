@@ -32,7 +32,7 @@ pub struct CallTiming {
 /// The call timing constants supplied by the platform model, read once.
 pub static CALLS: std::sync::LazyLock<Result<CallTiming, Fault>> = std::sync::LazyLock::new(|| {
 	let values: serde_json::Value =
-		serde_json::from_str(include_str!("../../../../platform/model/protocol/calls.json"))
+		serde_json::from_str(include_str!("../../../../model/protocol/calls.json"))
 			.map_err(|e| Fault(e.to_string()))?;
 	let value = |name| {
 		values

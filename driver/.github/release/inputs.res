@@ -1,6 +1,6 @@
 /** The source inputs compared with the last release, aligned with the landing roll. */
 let own = ["machine", "Cargo.toml"]
-let sibling = Archive.join([Archive.root, "..", "platform"])
+let sibling = Archive.join([Archive.root, ".."])
 let setup = ".github/actions/setup/action.yml"
 /** Where the pin lived before the setup action held it, read at a release older than the action. */
 let workflow = ".github/workflows/release.yml"
@@ -100,19 +100,15 @@ let pinned = (~read, ~from) =>
   | Error(_) => read(~cwd=Archive.root, ~from, workflow)
   }
 
-/** The platform commit the last release pinned and the one the working copy's setup action pins,
- * which the next release builds, read from the local monoflake/platform where it holds both. */
+/** The platform commit the last release was built on and the one the next builds, a pin where a
+ * release older than the merge into monoflake/platform held one, else the source commit itself and
+ * the working copy, the driver now standing inside the platform. */
 let pins = (~read, ~current, entry) =>
   switch entry->Versioned.text("commit") {
   | None => Error("the last release names no source commit")
   | Some(from) =>
-    pinned(~read, ~from)->Result.flatMap(last =>
-      switch (platform(last), platform(current())) {
-      | (None, _) => Error("the last release pins no platform commit")
-      | (_, None) => Error(`${setup} pins no platform commit`)
-      | (Some(last), Some(now)) => Ok((from, last, now))
-      }
-    )
+    let last = pinned(~read, ~from)->Result.mapOr(None, platform)->Option.getOr(from)
+    Ok((from, last, platform(current())->Option.getOr("@")))
   }
 
 /** The shared paths at the commit the working copy pins, its crates read there. */

@@ -1,5 +1,5 @@
 # The drivers' Rust, a virtual manifest listing every crate beneath machine/ one by one, RFC 7ykg6.
-# The platform's crates are reached by path through the checkout beside this one, `../platform`.
+# The platform's crates are reached by path from inside it, `../code/libs`.
 [workspace]
 resolver = "3"
 members = ["machine", "machine/container", "machine/database", "machine/function", "machine/management", "machine/object", "machine/volume"]

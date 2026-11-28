@@ -15,9 +15,9 @@ use serde_json::Value;
 
 /// The samples, by their paths from this repository's root.
 const SAMPLES: [&str; 3] = [
-	"../platform/tests/kinds/objects/listing.json",
-	"../platform/tests/kinds/objects/ranges.json",
-	"../platform/tests/kinds/objects/writes.json",
+	"../tests/kinds/objects/listing.json",
+	"../tests/kinds/objects/ranges.json",
+	"../tests/kinds/objects/writes.json",
 ];
 
 /// A sample read as it stands.

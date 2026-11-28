@@ -17,7 +17,7 @@ use envelope::contracts::{AppBindings, DeploymentArtifact, DeploymentDeploy, Dep
 
 /// The first deploy of `deploys.json`, its bindings filling the slots given.
 fn filling(slots: &[(&str, u32)]) -> DeploymentDeploy {
-	let sample = json(&from_root("../platform/tests/kinds/deployments/deploys.json"));
+	let sample = json(&from_root("../tests/kinds/deployments/deploys.json"));
 	let mut input = sample["cases"][0]["steps"][0]["input"].clone();
 	let built = hex(&hash(&bundle("echo-modules")));
 	input["version"] = built.clone().into();

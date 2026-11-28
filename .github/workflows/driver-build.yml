@@ -1,10 +1,11 @@
 # Builds both archives of driver-machine in a Release's shape on each push, kept three days as a
 # workflow artifact a test ring takes, monoflake/cloud's RFC oej2a item 6. It holds no secret.
-name: build
+name: driver-build
 
 on:
   push:
     branches: [main]
+    paths: ["driver/**", "code/**", "model/**", ".github/workflows/driver-build.yml"]
   workflow_dispatch:
 
 permissions:
@@ -18,11 +19,11 @@ jobs:
       # The workspace above the repository, its scripts left uncompiled as the build runs none.
       - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
-          path: monoflake/driver
-      # The platform at its pin, both installs and cargo's cache, held by .github/actions/setup.
-      - uses: ./repos/monoflake/driver/.github/actions/setup
+          path: monoflake/platform
+      # Both installs and cargo's cache, held by driver/.github/actions/setup.
+      - uses: ./repos/monoflake/platform/driver/.github/actions/setup
       - name: Build
-        working-directory: repos/monoflake/driver
+        working-directory: repos/monoflake/platform/driver
         run: mise run archive
       # The two archives alone, at the artifact's root, under the name the ring workflow downloads.
       - name: Upload
@@ -30,7 +31,7 @@ jobs:
         with:
           name: driver-machine
           path: |
-            repos/monoflake/driver/target/archives/driver-machine-*-linux-x86_64.tar.gz
-            repos/monoflake/driver/target/archives/driver-machine-*-linux-aarch64.tar.gz
+            repos/monoflake/platform/driver/target/archives/driver-machine-*-linux-x86_64.tar.gz
+            repos/monoflake/platform/driver/target/archives/driver-machine-*-linux-aarch64.tar.gz
           if-no-files-found: error
           retention-days: 3

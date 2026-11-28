@@ -8,10 +8,10 @@ let member = Served.member
 let textOf = Served.textOf
 
 let samples = [
-  "../platform/tests/kinds/databases/statements.json",
-  "../platform/tests/kinds/databases/batches.json",
-  "../platform/tests/kinds/databases/limits.json",
-  "../platform/tests/kinds/databases/rewinds.json",
+  "../tests/kinds/databases/statements.json",
+  "../tests/kinds/databases/batches.json",
+  "../tests/kinds/databases/limits.json",
+  "../tests/kinds/databases/rewinds.json",
 ]
 
 /** The size of an item where a case gives none, the most this driver takes, 10 GB. */

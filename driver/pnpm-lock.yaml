@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@monoflake/keys':
-        specifier: link:../platform/code/libs/keys
-        version: link:../platform/code/libs/keys
+        specifier: link:../code/libs/keys
+        version: link:../code/libs/keys
       '@monoflake/platform':
-        specifier: link:../platform
-        version: link:../platform
+        specifier: link:..
+        version: link:..
     devDependencies:
       '@rescript/runtime':
         specifier: ^12.3.1
@@ -25,8 +25,8 @@ importers:
   cloudflare:
     dependencies:
       '@monoflake/codec':
-        specifier: link:../../platform/code/libs/codec
-        version: link:../../platform/code/libs/codec
+        specifier: link:../../code/libs/codec
+        version: link:../../code/libs/codec
       '@monoflake/driver-cloudflare-function':
         specifier: workspace:*
         version: link:function
@@ -34,11 +34,11 @@ importers:
         specifier: workspace:*
         version: link:management
       '@monoflake/envelope':
-        specifier: link:../../platform/code/libs/envelope
-        version: link:../../platform/code/libs/envelope
+        specifier: link:../../code/libs/envelope
+        version: link:../../code/libs/envelope
       '@monoflake/keys':
-        specifier: link:../../platform/code/libs/keys
-        version: link:../../platform/code/libs/keys
+        specifier: link:../../code/libs/keys
+        version: link:../../code/libs/keys
     devDependencies:
       wrangler:
         specifier: 4.164.0
@@ -47,14 +47,14 @@ importers:
   cloudflare/database:
     dependencies:
       '@monoflake/codec':
-        specifier: link:../../../platform/code/libs/codec
-        version: link:../../../platform/code/libs/codec
+        specifier: link:../../../code/libs/codec
+        version: link:../../../code/libs/codec
       '@monoflake/envelope':
-        specifier: link:../../../platform/code/libs/envelope
-        version: link:../../../platform/code/libs/envelope
+        specifier: link:../../../code/libs/envelope
+        version: link:../../../code/libs/envelope
       '@monoflake/keys':
-        specifier: link:../../../platform/code/libs/keys
-        version: link:../../../platform/code/libs/keys
+        specifier: link:../../../code/libs/keys
+        version: link:../../../code/libs/keys
     devDependencies:
       wrangler:
         specifier: 4.164.0
@@ -63,22 +63,22 @@ importers:
   cloudflare/function:
     dependencies:
       '@monoflake/envelope':
-        specifier: link:../../../platform/code/libs/envelope
-        version: link:../../../platform/code/libs/envelope
+        specifier: link:../../../code/libs/envelope
+        version: link:../../../code/libs/envelope
 
   cloudflare/management: {}
 
   cloudflare/object:
     dependencies:
       '@monoflake/codec':
-        specifier: link:../../../platform/code/libs/codec
-        version: link:../../../platform/code/libs/codec
+        specifier: link:../../../code/libs/codec
+        version: link:../../../code/libs/codec
       '@monoflake/envelope':
-        specifier: link:../../../platform/code/libs/envelope
-        version: link:../../../platform/code/libs/envelope
+        specifier: link:../../../code/libs/envelope
+        version: link:../../../code/libs/envelope
       '@monoflake/keys':
-        specifier: link:../../../platform/code/libs/keys
-        version: link:../../../platform/code/libs/keys
+        specifier: link:../../../code/libs/keys
+        version: link:../../../code/libs/keys
     devDependencies:
       wrangler:
         specifier: 4.164.0

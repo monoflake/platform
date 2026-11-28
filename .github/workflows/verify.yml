@@ -5,6 +5,7 @@ name: verify
 on:
   push:
     branches: [main]
+    paths-ignore: ["driver/**", "machine/**", "runtime/**"]
   workflow_dispatch:
 
 permissions:

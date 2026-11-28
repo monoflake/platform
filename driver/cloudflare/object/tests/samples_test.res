@@ -8,9 +8,9 @@ let member = Served.member
 let textOf = Served.textOf
 
 let samples = [
-  "../platform/tests/kinds/objects/listing.json",
-  "../platform/tests/kinds/objects/ranges.json",
-  "../platform/tests/kinds/objects/writes.json",
+  "../tests/kinds/objects/listing.json",
+  "../tests/kinds/objects/ranges.json",
+  "../tests/kinds/objects/writes.json",
 ]
 
 /** The size of an item where a case gives none, the most this driver takes, 1 TiB. */

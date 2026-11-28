@@ -16,4 +16,4 @@ Then set the disk, the memory, your SSH key and the [names and labels](docs/name
 
 ## License
 
-MIT License © 2026 [Canmi](https://canmi.net)
+MIT OR Apache-2.0 © 2026 [Canmi](https://canmi.net), as the rest of monoflake/platform: [LICENSE-MIT](../LICENSE-MIT) and [LICENSE-APACHE](../LICENSE-APACHE).

@@ -4,12 +4,12 @@
  */
 open Node
 
-let lifecycle = "../platform/tests/kinds/deployments/lifecycle.json"
+let lifecycle = "../tests/kinds/deployments/lifecycle.json"
 
 let management = [
-  "../platform/tests/kinds/management/lists.json",
-  "../platform/tests/kinds/management/graces.json",
-  "../platform/tests/kinds/management/ends.json",
+  "../tests/kinds/management/lists.json",
+  "../tests/kinds/management/graces.json",
+  "../tests/kinds/management/ends.json",
 ]
 
 let secret = Uint8Array.fromLength(32)->TypedArray.fillAll(3)

@@ -104,18 +104,9 @@ flag "-n --dry-run" help="List what would go and remove nothing"
 depends = ["//:build"]
 run = "node {{env.WORKSPACE}}/scripts/clean.res.mjs"
 
-[tasks.bump]
-description = "Raise what a landing changes here, by the workspace's bump: `bump [--dry-run] [--minor <package>]`"
-usage = '''
-flag "-n --dry-run" help="Say which versions would be written and write nothing"
-flag "--minor <package>" help="Raise the minor of a package serving several interfaces or none"
-'''
-depends = ["//:build"]
-run = 'node {{env.WORKSPACE}}/scripts/release/versions/bump.res.mjs monoflake/driver ${usage_dry_run:+--dry-run} ${usage_minor:+--minor "$usage_minor"}'
-
 [tasks.prepare]
-description = "Make platform beside it ready by its own prepare, then install the driver's packages, as a fresh clone needs"
-run = ["mise -C ../platform run prepare", "pnpm install --frozen-lockfile"]
+description = "Make the platform around it ready by its own prepare, then install the driver's packages, as a fresh clone needs"
+run = ["mise -C .. run prepare", "pnpm install --frozen-lockfile"]
 
 [tasks.ready]
 description = "Report whether driver-machine's source version needs a release"

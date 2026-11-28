@@ -1,9 +1,11 @@
-# Runs verify on every push, so a commit pushed without the local check is still held.
-# It holds no secret, and a version guard's failed lookup still warns and passes, RFC 8c0rg.
-name: verify
+# Runs the driver's verify on every push that touches it or the platform it is built on, so a commit
+# pushed without the local check is still held. It holds no secret, and a version guard's failed
+# lookup still warns and passes, RFC 8c0rg.
+name: driver-verify
 
 on:
   push:
+    paths: ["driver/**", "code/**", "model/**", "tests/**", ".github/workflows/driver-verify.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,10 +18,10 @@ jobs:
     steps:
       - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
-          path: monoflake/driver
+          path: monoflake/platform
           scripts: "true"
           history: "true"
-      - uses: ./repos/monoflake/driver/.github/actions/setup
+      - uses: ./repos/monoflake/platform/driver/.github/actions/setup
       - name: Compile the platform
         working-directory: repos/monoflake/platform
         run: pnpm exec rescript build
@@ -27,5 +29,5 @@ jobs:
         working-directory: repos/monoflake/platform
         run: mise run generate envelope
       - name: Verify
-        working-directory: repos/monoflake/driver
+        working-directory: repos/monoflake/platform/driver
         run: mise run verify

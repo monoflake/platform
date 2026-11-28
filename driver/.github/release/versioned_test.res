@@ -150,19 +150,24 @@ test("a release older than the setup action has its pin read from release.yml", 
   }
   ignore(Inputs.changed(~diff, ~read=older, ~current=() => pinning(now), ~reach=present, release))
   deepEqual(compared, [(last, Some(now))])
+  // A release built inside the platform pins nothing, its platform the source commit itself,
+  // and the working copy builds on the platform it stands in.
   let neither = (~cwd as _, ~from as _, path) => Error(`${path} is absent at released`)
-  ok(Inputs.pins(~read=neither, ~current=() => pinning(now), release)->Result.isError)
+  deepEqual(
+    Inputs.pins(~read=neither, ~current=() => pinning(now), release),
+    Ok(("released", "released", now)),
+  )
   let unpinned = (~cwd as _, ~from as _, path) =>
     path == Inputs.setup ? Ok("name: setup\n") : Ok(pinning(last))
   deepEqual(
     Inputs.pins(~read=unpinned, ~current=() => pinning(now), release),
-    Error("the last release pins no platform commit"),
+    Ok(("released", "released", now)),
   )
   deepEqual(
     Inputs.pins(~read, ~current=() => "name: setup\n", release),
-    Error(`${Inputs.setup} pins no platform commit`),
+    Ok(("released", last, "@")),
   )
-  ok(Inputs.platform(Inputs.current())->Option.isSome)
+  ok(Inputs.platform(Inputs.current())->Option.isNone)
 })
 
 test("inputs unchanged since the last release compare as unchanged", () => {

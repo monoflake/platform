@@ -1,11 +1,11 @@
 {
 	"name": "@monoflake/driver",
-	"version": "0.1.61",
+	"version": "0.1.62",
 	"private": true,
 	"type": "module",
 	"dependencies": {
-		"@monoflake/keys": "link:../platform/code/libs/keys",
-		"@monoflake/platform": "link:../platform"
+		"@monoflake/keys": "link:../code/libs/keys",
+		"@monoflake/platform": "link:.."
 	},
 	"devDependencies": {
 		"@rescript/runtime": "^12.3.1",

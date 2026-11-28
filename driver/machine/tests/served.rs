@@ -13,8 +13,8 @@ use envelope::contracts::{ManagementDescribe, ManagementDescribed};
 use envelope::{Answer, Bounded, Encoded, Envelope};
 use serde_json::{Value, json};
 
-const LISTS: &str = "../platform/tests/kinds/management/lists.json";
-const LIFECYCLE: &str = "../platform/tests/kinds/deployments/lifecycle.json";
+const LISTS: &str = "../tests/kinds/management/lists.json";
+const LIFECYCLE: &str = "../tests/kinds/deployments/lifecycle.json";
 
 /// The first step of the lists' first case, a new binding described, and what it answers.
 fn described() -> (Value, Value) {

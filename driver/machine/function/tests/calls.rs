@@ -67,7 +67,7 @@ fn fixture() -> Bundle {
 
 /// The protocol's call timing, as the driver reads it.
 fn calls() -> Value {
-	json(&from_root("../platform/model/protocol/calls.json"))
+	json(&from_root("../model/protocol/calls.json"))
 }
 
 /// The step a store call carries, its expiry the id's milliseconds and the protocol's `idLife`.

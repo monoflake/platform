@@ -1,8 +1,8 @@
 {
 	"name": "@monoflake/runtime",
-	"version": "0.1.13",
+	"version": "0.1.14",
 	"private": true,
-	"license": "MIT",
+	"license": "MIT OR Apache-2.0",
 	"type": "module",
 	"devDependencies": {
 		"@rescript/runtime": "^12.3.1",

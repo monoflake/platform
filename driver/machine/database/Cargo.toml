@@ -1,6 +1,6 @@
 [package]
 name = "driver-machine-database"
-version = "0.1.8"
+version = "0.1.9"
 description = "driver(machine)'s database: one SQLite file on a volume, with one writer and one copy, RFC 4elqc"
 edition.workspace = true
 publish.workspace = true
@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 workspace = true
 
 [dependencies]
-envelope = { path = "../../../platform/code/libs/envelope" }
+envelope = { path = "../../../code/libs/envelope" }
 # SQLite compiled in, so a static musl build links no system library, hooks for its authorizer.
 rusqlite = { version = "0.43", features = ["bundled", "hooks"] }
 

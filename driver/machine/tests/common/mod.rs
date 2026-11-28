@@ -220,7 +220,7 @@ impl Reply {
 	}
 }
 
-/// A sample of `../platform/tests/kinds/` read as it stands, by its path from this repository.
+/// A sample of the platform's `tests/kinds/` read as it stands, by its path from the driver.
 pub fn sample(path: &str) -> Value {
 	let file = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join(path);
 	serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap()

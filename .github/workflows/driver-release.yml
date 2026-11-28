@@ -1,11 +1,11 @@
 # Publishes the selected build after both archives match their recorded hashes.
-name: release
+name: driver-release
 
 on:
   workflow_dispatch:
     inputs:
       run:
-        description: Successful build.yml run id
+        description: Successful driver-build.yml run id
         required: true
         type: string
       sha256_x86_64:
@@ -20,7 +20,7 @@ on:
 # A run started while another builds waits behind it in order, up to a hundred deep, and none is
 # canceled, so two never race to release one day, as runtime's publish queues.
 concurrency:
-  group: release
+  group: driver-release
   queue: max
 
 permissions:
@@ -35,18 +35,18 @@ jobs:
       # The workspace above the repository, as it is checked out at home, its scripts compiled.
       - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
-          path: monoflake/driver
+          path: monoflake/platform
           scripts: true
       # The setup action installs the release scripts without a cargo cache.
-      - uses: ./repos/monoflake/driver/.github/actions/setup
+      - uses: ./repos/monoflake/platform/driver/.github/actions/setup
         with:
           cache: "false"
       - name: Build
-        working-directory: repos/monoflake/driver
+        working-directory: repos/monoflake/platform/driver
         run: mise run build
       - name: Promote build
         id: promote
-        working-directory: repos/monoflake/driver
+        working-directory: repos/monoflake/platform/driver
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_RUN: ${{ inputs.run }}
@@ -55,14 +55,14 @@ jobs:
         run: mise exec -- node .github/release/promote.res.mjs
       - name: Release
         if: steps.promote.outputs.ready == 'true'
-        working-directory: repos/monoflake/driver
+        working-directory: repos/monoflake/platform/driver
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run release
       # Each day's notes are still rendered again when the version was already released.
       - name: Notes
         if: steps.promote.outputs.ready != 'true'
-        working-directory: repos/monoflake/driver
+        working-directory: repos/monoflake/platform/driver
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise exec -- node .github/release/notes.res.mjs

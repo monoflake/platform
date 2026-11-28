@@ -4,14 +4,13 @@ open Asserted
 @module("node:os") external tmpdir: unit => string = "tmpdir"
 
 let commit = "1111111111111111111111111111111111111111"
-let pin = "2222222222222222222222222222222222222222"
 let repository = "example/driver"
 let version = "0.3.7"
 let machines = ["x86_64", "aarch64"]
 let name = machine => `driver-machine-${version}-linux-${machine}.tar.gz`
 let bytes = machine => `tested archive ${machine}\n`
 let run = (
-  ~path=".github/workflows/build.yml",
+  ~path=".github/workflows/driver-build.yml",
   ~status="completed",
   ~conclusion="success",
   ~owner=repository,
@@ -56,7 +55,7 @@ test("only a successful build workflow in the source repository can be promoted"
   ]->Array.forEach(value => ok(Promote.selected(~repository, value)->Result.isError))
 })
 
-test("metadata comes from the build source and its pinned platform", () => {
+test("metadata comes from the build source, the driver's and the platform's at one commit", () => {
   let read = path =>
     switch path {
     | "machine/Cargo.toml" => Ok("[package]\nname = \"driver-machine\"\nversion = \"0.3.7\"\n")
@@ -125,13 +124,11 @@ let fixture = () => {
     | ["api", path] if path == `repos/${repository}/compare/main...${commit}` =>
       Ok(`{"status":"behind"}`)
     | ["api", path, "-H", "Accept: application/vnd.github.raw+json"] =>
-      if path == `repos/${repository}/contents/${Inputs.setup}?ref=${commit}` {
-        Ok(`ref: ${pin} # monoflake/platform`)
-      } else if path == `repos/${repository}/contents/machine/Cargo.toml?ref=${commit}` {
+      if path == `repos/${repository}/contents/driver/machine/Cargo.toml?ref=${commit}` {
         Ok(`[package]\nversion = "${version}"\n`)
-      } else if path == `repos/${repository}/contents/machine/src/served.rs?ref=${commit}` {
+      } else if path == `repos/${repository}/contents/driver/machine/src/served.rs?ref=${commit}` {
         Ok(`const SERVED: &str = "management";`)
-      } else if path == `repos/monoflake/platform/contents/model/contracts.json?ref=${pin}` {
+      } else if path == `repos/${repository}/contents/model/contracts.json?ref=${commit}` {
         Ok(`{"interfaces":{"management":{"version":2}}}`)
       } else {
         Error("unexpected source request")
@@ -160,7 +157,7 @@ test("promotion downloads the given run and publishes the same bytes with source
   let (directory, hashes, calls, execute) = fixture()
   let source = Promote.prepare(~run="123", ~repository, ~hashes, ~execute, ~directory, ())
   deepEqual(source, Ok({Promote.commit, version, serves: dict{"management": 2}}))
-  deepEqual(calls->Array.length, 7)
+  deepEqual(calls->Array.length, 6)
   let {Promote.commit: commit, version, serves} =
     source->Result.getOr({commit: "", version: "", serves: Dict.make()})
   let root = temporary()
@@ -360,7 +357,7 @@ test("a build source not on main is refused after the run is read", () => {
 })
 
 test("API source and download failures stop promotion", () => {
-  for failure in 1 to 7 {
+  for failure in 1 to 6 {
     let (directory, hashes, calls, execute) = fixture()
     let attempt = ref(0)
     let failing = (command, args) => {
@@ -448,7 +445,9 @@ test("a missing tag is created at the commit and a published release keeps its o
 })
 
 test("release dispatch requires the run and hashes and invokes promotion before publishing", () => {
-  let workflow = Archive.readFileSync(Archive.join([Archive.root, ".github/workflows/release.yml"]))
+  let workflow = Archive.readFileSync(
+    Archive.join([Archive.root, "..", ".github/workflows/driver-release.yml"]),
+  )
   ok(workflow->String.includes("  workflow_dispatch:\n"))
   ok(!(workflow->String.includes("  push:")))
   ok(!(workflow->String.includes("  schedule:")))

@@ -464,7 +464,7 @@ dependencies = [
 
 [[package]]
 name = "driver-machine"
-version = "0.2.50"
+version = "0.2.51"
 dependencies = [
  "axum",
  "clap",
@@ -486,7 +486,7 @@ dependencies = [
 
 [[package]]
 name = "driver-machine-container"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "chacha20poly1305",
  "containerd-client",
@@ -501,7 +501,7 @@ dependencies = [
 
 [[package]]
 name = "driver-machine-database"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "blake3",
  "envelope",
@@ -511,7 +511,7 @@ dependencies = [
 
 [[package]]
 name = "driver-machine-function"
-version = "0.1.18"
+version = "0.1.19"
 dependencies = [
  "driver-machine-container",
  "envelope",
@@ -531,7 +531,7 @@ dependencies = [
 
 [[package]]
 name = "driver-machine-object"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "blake3",
  "envelope",

@@ -14,7 +14,7 @@ const ENTRY: &str = "slots:entry";
 const SOURCE: &str = include_str!("call.mjs");
 
 /// The protocol's call timing, whose `idLife` the held call reads, RFC 49qyg.
-const CALLS: &str = include_str!("../../../../../platform/model/protocol/calls.json");
+const CALLS: &str = include_str!("../../../../../model/protocol/calls.json");
 
 /// The worker module wrapping the app's main one, a name no bundle's module has, each of those
 /// named with an extension.

@@ -3,8 +3,8 @@
 The drivers, what each vendor gives the platform through a kind's contract, MIT OR Apache-2.0,
 RFC 7ykg6. Read it after the workspace's `AGENTS.md`; it holds only what is the drivers' own.
 
-It builds on the sibling checkout `../platform`, the workspace placing both under
-`repos/monoflake/`.
+It stands in monoflake/platform as `driver/`, merged with its history, and builds on the platform
+around it, `..`.
 
 ## Start here
 
@@ -32,8 +32,8 @@ docs/       rfcs/, what is decided here alone
 - **The model is monoflake/platform's code run over this repository**: `tasks.res` hands
   `filling.res`'s tree to its `tree.res`, and runs its check with the `drivers` part of the fill,
   `FILL`, as cloud's whole model runs it with cloud's.
-- **The platform's crates and samples are reached by path**, `../platform/code/libs/...` and
-  `../platform/tests/...`, until releases cross repositories, RFC 7ykg6.
+- **The platform's crates and samples are reached by path**, `../code/libs/...` and
+  `../tests/...`, RFC 7ykg6.
 
 ## Commands
 

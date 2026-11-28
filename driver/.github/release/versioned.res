@@ -67,12 +67,12 @@ let already = (entries, version) =>
     entry->text("name") == Some(Archive.package) && entry->text("version") == Some(version)
   )
 
-/** The environment the workspace's release script runs in, naming the driver's repository where
- * neither the workflow nor a checkout's origin does, as in a temporary copy. */
+/** The environment the workspace's release script runs in, naming the platform's repository,
+ * which releases the driver, where neither the workflow nor a checkout's origin does. */
 let releasing = () => {
   let env = Archive.env->Dict.copy
   if env->Dict.get("GITHUB_REPOSITORY") == None {
-    env->Dict.set("GITHUB_REPOSITORY", "monoflake/driver")
+    env->Dict.set("GITHUB_REPOSITORY", "monoflake/platform")
   }
   env
 }
@@ -123,7 +123,7 @@ let served = () =>
   interfaces(
     ~source=Archive.readFileSync(Archive.join([root, "machine", "src", "served.rs"])),
     ~contracts=JSON.parseOrThrow(
-      Archive.readFileSync(Archive.join([root, "..", "platform", "model", "contracts.json"])),
+      Archive.readFileSync(Archive.join([root, "..", "model", "contracts.json"])),
     ),
   )
 
@@ -218,7 +218,7 @@ let commit = switch environment("GITHUB_SHA") {
   ->String.trim
 }
 
-let repository = environment("GITHUB_REPOSITORY")->Option.getOr("monoflake/driver")
+let repository = environment("GITHUB_REPOSITORY")->Option.getOr("monoflake/platform")
 
 let sha256 = path =>
   Archive.createHash("sha256")->Archive.update(Archive.readBytes(path))->Archive.digest

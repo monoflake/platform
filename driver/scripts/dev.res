@@ -24,13 +24,7 @@ let entry = "driver-machine-entry"
 let address = "http://localhost:37483"
 
 /** What the program is built from, the platform's crates and contracts among it. */
-let watched = [
-  "machine",
-  "Cargo.toml",
-  "Cargo.lock",
-  "../platform/code",
-  "../platform/model/contracts.json",
-]
+let watched = ["machine", "Cargo.toml", "Cargo.lock", "../code", "../model/contracts.json"]
 
 /** One connection to the machine, kept open between the phases so each costs no handshake. */
 let kept = [

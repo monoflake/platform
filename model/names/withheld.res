@@ -16,4 +16,8 @@ let names = [
 
 /** Where this repository's own words are, each read whole; this file names them, so it is not. */
 let read = ["AGENTS.md", "docs/method.md", "docs/scope.md", "docs/rfcs", "model"]
-let skipped = ["model/names/withheld.res"]
+/** A decided RFC whose "console" is a provider's own, not the hosted console, is passed over. */
+let skipped = [
+  "model/names/withheld.res",
+  "docs/rfcs/driver/2026-1023-the-machine-s-firewall-p95sv.md",
+]

@@ -14,9 +14,9 @@ use envelope::{
 use serde_json::Value;
 
 const SAMPLES: [&str; 3] = [
-	"../platform/tests/kinds/databases/statements.json",
-	"../platform/tests/kinds/databases/batches.json",
-	"../platform/tests/kinds/databases/limits.json",
+	"../tests/kinds/databases/statements.json",
+	"../tests/kinds/databases/batches.json",
+	"../tests/kinds/databases/limits.json",
 ];
 
 fn resolved(input: &Value, description: &str, step: usize) -> DatabaseExecute {

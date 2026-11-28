@@ -10,8 +10,8 @@ let driver: Made.driver = {
       as_: "a Worker of each deployment, made through Cloudflare's API",
       uses: ["envelope*"],
       samples: [
-        "../platform/tests/kinds/deployments/deploys.json",
-        "../platform/tests/kinds/deployments/lifecycle.json",
+        "../tests/kinds/deployments/deploys.json",
+        "../tests/kinds/deployments/lifecycle.json",
       ],
     },
     {kind: #instance, contract: "deployments", language: #rescript, as_: "a Durable Object"},
@@ -24,9 +24,9 @@ let driver: Made.driver = {
       uses: ["envelope*", "codec*", "keys*"],
       takes: [{language: #rescript, name: "wrangler", major: "4"}],
       samples: [
-        "../platform/tests/kinds/objects/listing.json",
-        "../platform/tests/kinds/objects/ranges.json",
-        "../platform/tests/kinds/objects/writes.json",
+        "../tests/kinds/objects/listing.json",
+        "../tests/kinds/objects/ranges.json",
+        "../tests/kinds/objects/writes.json",
       ],
     },
     // The Worker `database`, the binding's one D1 database, its item in the driver's D1, nrs5v.
@@ -38,10 +38,10 @@ let driver: Made.driver = {
       uses: ["envelope*", "codec*", "keys*"],
       takes: [{language: #rescript, name: "wrangler", major: "4"}],
       samples: [
-        "../platform/tests/kinds/databases/statements.json",
-        "../platform/tests/kinds/databases/batches.json",
-        "../platform/tests/kinds/databases/limits.json",
-        "../platform/tests/kinds/databases/rewinds.json",
+        "../tests/kinds/databases/statements.json",
+        "../tests/kinds/databases/batches.json",
+        "../tests/kinds/databases/limits.json",
+        "../tests/kinds/databases/rewinds.json",
       ],
     },
   ],
@@ -53,10 +53,10 @@ let driver: Made.driver = {
     takes: [{language: #rescript, name: "wrangler", major: "4"}],
     serves: ["driver-cloudflare-function", "driver-cloudflare-management"],
     samples: [
-      "../platform/tests/kinds/management/lists.json",
-      "../platform/tests/kinds/management/graces.json",
-      "../platform/tests/kinds/management/ends.json",
-      "../platform/tests/kinds/deployments/lifecycle.json",
+      "../tests/kinds/management/lists.json",
+      "../tests/kinds/management/graces.json",
+      "../tests/kinds/management/ends.json",
+      "../tests/kinds/deployments/lifecycle.json",
     ],
   },
 }

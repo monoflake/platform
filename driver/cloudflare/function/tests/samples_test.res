@@ -7,12 +7,12 @@ open Node
 module Contracts = Envelope.Contracts
 
 let samples = [
-  "../platform/tests/kinds/deployments/deploys.json",
-  "../platform/tests/kinds/deployments/lifecycle.json",
+  "../tests/kinds/deployments/deploys.json",
+  "../tests/kinds/deployments/lifecycle.json",
 ]
 
 /** Where each fixture's description is, by its name. */
-let fixtures = "../platform/tests/fixtures"
+let fixtures = "../tests/fixtures"
 
 /** The most an artifact may be here, `Function`'s 64 MiB, which a padded fixture goes past. */
 let largest = 67_108_864

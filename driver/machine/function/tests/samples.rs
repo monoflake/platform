@@ -16,13 +16,13 @@ use envelope::{Called, Encoded, Operation};
 use serde_json::{Value, json};
 
 const SAMPLES: [&str; 3] = [
-	"../platform/tests/kinds/deployments/deploys.json",
-	"../platform/tests/kinds/deployments/instances.json",
-	"../platform/tests/kinds/deployments/lifecycle.json",
+	"../tests/kinds/deployments/deploys.json",
+	"../tests/kinds/deployments/instances.json",
+	"../tests/kinds/deployments/lifecycle.json",
 ];
 
 /// Where each fixture's description is, by its name.
-const FIXTURES: &str = "../platform/tests/fixtures";
+const FIXTURES: &str = "../tests/fixtures";
 
 /// A fixture as the runner gives it, the address it is deployed from, the hash it is deployed
 /// under, its form, and what the address serves.

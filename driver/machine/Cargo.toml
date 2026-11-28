@@ -1,6 +1,6 @@
 [package]
 name = "driver-machine"
-version = "0.2.50"
+version = "0.2.51"
 description = "driver(machine), the one program a machine runs as its driver, serving its management and its kinds over plain HTTP, and as its command entry the entry, RFCs 8c0rg and rmll5"
 edition.workspace = true
 publish.workspace = true
@@ -16,8 +16,8 @@ driver-machine-function = { path = "function" }
 driver-machine-management = { path = "management" }
 driver-machine-object = { path = "object" }
 driver-machine-volume = { path = "volume" }
-codec = { path = "../../platform/code/libs/codec" }
-envelope = { path = "../../platform/code/libs/envelope" }
+codec = { path = "../../code/libs/codec" }
+envelope = { path = "../../code/libs/envelope" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 clap = { version = "4", features = ["derive"] }
 hyper = { version = "1", features = ["http1", "server"] }

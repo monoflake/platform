@@ -8,8 +8,8 @@ by a model, and the code that follows the model.
 It is public at `monoflake/platform`, listed in the workspace's `repos/registry.toml` as
 `monoflake/platform`, beside the private `monoflake/cloud`. No task here deploys the platform itself
 or changes another repository; `code/tools/deploy` is what a user runs to deploy an app of their
-own, from wherever it lives, RFC n0o4l, and a rehearsal may run a sibling's development task, as
-`replace` runs `monoflake/driver`'s `dev`.
+own, from wherever it lives, RFC n0o4l, and a rehearsal may run a part's development task, as
+`replace` runs `driver/`'s `dev`.
 
 ## Start here
 
@@ -32,21 +32,30 @@ tests/      the samples, data alone: codec/, values in both forms; kinds/ and pr
             interface's cases; properties/, what only a history shows; cbor/, a standard's own;
             compat/, the versions' cases; keys/, placement/ and layout/, computed apart
 vendor/     other projects' files, copied at one version and left as written
+driver/     the drivers, once monoflake/driver, its own AGENTS.md read there
+machine/    the NixOS a machine runs, once monoflake/machine, its own AGENTS.md read there
+runtime/    the runtimes' OCI images, once monoflake/runtime, its README.md read there
 ```
+
+- **driver/, machine/ and runtime/ each keep their own tasks, workspaces and locks**, merged here
+  with their histories on 2026-11-28: run a part's tasks in its directory, and the root's
+  `verify:<part>` and `update` reach them; their RFCs stand in `docs/rfcs/driver/` and
+  `docs/rfcs/machine/`, and the driver and the runtimes release apart under `driver-` and
+  `runtime-` tags.
 
 - **What a user runs is here, MIT OR Apache-2.0; what runs it as the hosted platform is not**: the
   platform half and the hosted platform's configuration are the private `monoflake/cloud`'s, RFC
   fhg6w. Here the platform half is two roles, `authority` and `directory`, known by the edges this
   half has into them; cloud fills them, proves those edges carried, and its `mise run check` is the
   whole model, RFC 8lkuv.
-- **The drivers are `monoflake/driver`'s**: here `driver(machine)` and `driver(cloudflare)` are
-  roles, asked in `model/ground/drivers.res` and filled by that repository's model, RFC 7ykg6.
+- **The drivers are `driver/`'s**: here `driver(machine)` and `driver(cloudflare)` are roles,
+  asked in `model/ground/drivers.res` and filled by `driver/`'s model, RFC 7ykg6.
 - **The model is the spec**: what a draft decides is written once in `model/`, and the draft keeps
   why. `model/contracts.json` is what every language reads.
 - **A script in `scripts/` decides only order**; one that begins to compute hands that part to a
   tool in `code/tools/`.
-- **The root's workspaces take what `code/` holds**: `Cargo.toml` lists every crate and
-  `pnpm-workspace.yaml` takes `code/**`, while the root's `rescript.json` and `package.json` list no
+- **The root's workspaces take what `code/` holds**: `Cargo.toml` lists every crate of `code/` and
+  excludes the parts', `pnpm-workspace.yaml` takes `code/**`, while the root's `rescript.json` and `package.json` list no
   block, since each builds alone, [docs/code.md](docs/code.md); the check holds all four.
 
 ## Commands

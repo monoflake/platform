@@ -17,15 +17,15 @@ use envelope::contracts::ObjectWrite;
 use serde_json::{Value, json};
 
 const MANAGEMENT: [&str; 3] = [
-	"../platform/tests/kinds/management/lists.json",
-	"../platform/tests/kinds/management/graces.json",
-	"../platform/tests/kinds/management/ends.json",
+	"../tests/kinds/management/lists.json",
+	"../tests/kinds/management/graces.json",
+	"../tests/kinds/management/ends.json",
 ];
-const DEPLOYMENTS: &str = "../platform/tests/kinds/deployments/lifecycle.json";
+const DEPLOYMENTS: &str = "../tests/kinds/deployments/lifecycle.json";
 const OBJECTS: [&str; 3] = [
-	"../platform/tests/kinds/objects/listing.json",
-	"../platform/tests/kinds/objects/ranges.json",
-	"../platform/tests/kinds/objects/writes.json",
+	"../tests/kinds/objects/listing.json",
+	"../tests/kinds/objects/ranges.json",
+	"../tests/kinds/objects/writes.json",
 ];
 
 /// The bucket a case of the object kind is given where it names no capacity, room for an object at

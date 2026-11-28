@@ -1,18 +1,17 @@
-# Weekly, by hand, or on a push to main, builds each runtime upstream released past the delay that
-# no release here holds, pushes it to Docker Hub and releases it by the workspace's scripts/release.
-name: publish
+# Weekly or by hand, builds each runtime upstream released past the delay that no release here
+# holds, pushes it to Docker Hub and releases it by the workspace's scripts/release, under runtime-
+# tags.
+name: runtime-publish
 
 on:
   schedule:
     - cron: "17 6 * * 1"
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # A run started while another builds waits behind it in order, up to a hundred deep, and none is
 # canceled, so two never race to release one day, as rdm's nightly queues.
 concurrency:
-  group: publish
+  group: runtime-publish
   queue: max
 
 permissions:
@@ -26,7 +25,7 @@ jobs:
       # The workspace above the repository, as it is checked out at home, whose mise.toml pins node.
       - uses: canmi-labs/workspace/.github/actions/workspace@main
         with:
-          path: monoflake/runtime
+          path: monoflake/platform
           scripts: true
       # The OCI exporter needs a builder of its own, which the docker driver is not.
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -36,17 +35,17 @@ jobs:
           username: canmi
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Install
-        working-directory: repos/monoflake/runtime
+        working-directory: repos/monoflake/platform/runtime
         run: pnpm install --frozen-lockfile
       - name: Build
-        working-directory: repos/monoflake/runtime
+        working-directory: repos/monoflake/platform/runtime
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run publish
       # What one runtime built is released though the other failed, and nothing where none built.
       - name: Release
         if: ${{ !cancelled() }}
-        working-directory: repos/monoflake/runtime
+        working-directory: repos/monoflake/platform/runtime
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run release
@@ -55,7 +54,7 @@ jobs:
       - name: Description
         id: description
         if: ${{ !cancelled() }}
-        working-directory: repos/monoflake/runtime
+        working-directory: repos/monoflake/platform/runtime
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run description
@@ -66,7 +65,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: canmi/workerd
           short-description: ${{ steps.description.outputs.text }}
-          readme-filepath: repos/monoflake/runtime/README.md
+          readme-filepath: repos/monoflake/platform/runtime/README.md
           enable-url-completion: true
       - uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
         if: ${{ !cancelled() }}
@@ -75,5 +74,5 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: canmi/wasmtime
           short-description: ${{ steps.description.outputs.text }}
-          readme-filepath: repos/monoflake/runtime/README.md
+          readme-filepath: repos/monoflake/platform/runtime/README.md
           enable-url-completion: true

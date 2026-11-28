@@ -8,7 +8,7 @@ members = ["system/nix/update", "system/nix/update/abort"]
 edition = "2024"
 rust-version = "1.95"
 publish = false
-license = "MIT"
+license = "MIT OR Apache-2.0"
 
 # Every crate takes these by `[lints] workspace = true`, as monoflake/driver's do, but
 # system/nix/update/abort, whose copy allows `unsafe_code`, RFC cbtjl item 10.

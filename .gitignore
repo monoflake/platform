@@ -8,3 +8,8 @@ generated/
 result
 result-*
 .wrangler/
+# The driver's install file, a test bundle's lib/ that holds sources, and the parts' cargo targets.
+wrangler.install.json
+!driver/machine/function/tests/bundles/echo-modules/lib/
+/driver/target/
+/machine/target/
