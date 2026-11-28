@@ -1,0 +1,298 @@
+# What a machine's own flake sets, and nothing else, RFC vr5lw. A secret is a path to a file the
+# machine holds, never its text.
+{ config, lib, ... }:
+let
+  inherit (lib) mkOption types;
+  labels = import ./labels.nix;
+  networkName = types.strMatching "[a-z][a-z0-9-]{0,62}";
+  file = types.addCheck types.str (lib.hasPrefix "/");
+in
+{
+  options = {
+    machine = {
+      # Names and labels belong to the machine, docs/names.md.
+      name = mkOption {
+        type = networkName;
+        description = "Network Name, the unique machine identifier and its tailnet name.";
+      };
+      hostname = mkOption {
+        type = networkName;
+        default = config.machine.name;
+        defaultText = lib.literalExpression "config.machine.name";
+        description = "Static hostname shown by an SSH shell.";
+      };
+      prettyName = mkOption {
+        type = types.strMatching "[A-Za-z0-9-]+";
+        default =
+          lib.toUpper (builtins.substring 0 1 config.machine.name)
+          + builtins.substring 1 (-1) config.machine.name;
+        defaultText = lib.literalMD "`machine.name` with its first letter capitalized";
+        description = "Display name and DHCP host name reported to the LAN router.";
+      };
+      region = mkOption {
+        type = types.enum labels.regions;
+        description = "Region from the public list exported as lib.labels.regions.";
+      };
+      provider = mkOption {
+        type = types.enum labels.providers;
+        description = "Vendor from the public list exported as lib.labels.providers, selfhost for one's own machines.";
+      };
+      account = mkOption {
+        type = types.nonEmptyStr;
+        description = "Unverified account label, paired with the provider to identify a failure domain.";
+      };
+      disk = mkOption {
+        type = types.str;
+        description = "Block device to partition and install the system onto.";
+        example = "/dev/vda";
+      };
+      addresses.enable = mkOption {
+        type = types.bool;
+        default = false;
+        description = "Whether the machine learns its public IPv4 and IPv6 addresses at boot and every hour from Tailscale's netcheck and Cloudflare's trace, agreeing, into /var/lib/machine/addresses.json, RFC co32d.";
+      };
+      network.public = lib.genAttrs [ "ipv4" "ipv6" ] (
+        family:
+        mkOption {
+          type = types.enum [
+            "direct"
+            "mapped"
+            "forwarded"
+            "none"
+          ];
+          description = "Public ${family} connectivity, direct on an interface, mapped by a provider one to one, forwarded by a router, or none including outbound only. This declaration changes no machine behavior.";
+        }
+      );
+      ssh.public = mkOption {
+        type = types.enum [
+          "until-healthy"
+          "open"
+        ];
+        default = "until-healthy";
+        description = "Whether public SSH stays open or closes when Tailscale is healthy, reopening with an alarm after five consecutive unhealthy checks while closed, with alarms while open counting only states other than NeedsLogin once boot uptime exceeds 600 seconds.";
+      };
+      reservedPorts = mkOption {
+        type = types.listOf types.port;
+        default = [ ];
+        example = [ 9100 ];
+        description = "Ports kept out of the range Linux gives a connection its own port from, besides the entry's and the driver's, which are always kept, and conform's where it runs; a peer relay's port, machine.tailnet.relayPort, joins them where set.";
+      };
+      # The ports are monoflake/platform's conform's own, code/tools/conform/src/instance.res, and
+      # its bridge is a constant in network/bridge.nix.
+      conform = {
+        enable = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Whether monoflake/platform's conform runs a second driver on this machine, which opens its entry's port on its bridge, conform0, alone in NixOS's firewall and keeps both its ports; its bridge is fenced either way.";
+        };
+        entry = mkOption {
+          type = types.port;
+          default = 46879;
+          description = "Port conform's entry listens on, reached by its containers at its bridge's address.";
+        };
+        driver = mkOption {
+          type = types.port;
+          default = 47483;
+          description = "Port conform's driver answers its management on, on loopback.";
+        };
+      };
+      nudge = {
+        key = mkOption {
+          type = types.nullOr (types.strMatching "ssh-ed25519 [A-Za-z0-9+/]+={0,2}( [^\n\r]*)?");
+          default = null;
+          description = "SSH public key allowed to start a signed pointer update.";
+        };
+        expiry = mkOption {
+          type = types.nullOr (types.strMatching "[0-9]{8}Z");
+          default = null;
+          description = "UTC expiry date of the nudge key in OpenSSH YYYYMMDDZ form.";
+        };
+      };
+      update = {
+        package = mkOption {
+          type = types.package;
+          readOnly = true;
+          internal = true;
+          description = "The update path's programs, the flake's build.";
+        };
+        enable = lib.mkEnableOption "signed system pointer updates";
+        tls = mkOption {
+          type = types.enum [
+            "aws-lc-rs"
+            "ring"
+          ];
+          default = "aws-lc-rs";
+          description = "HTTPS's crypto provider for the update path, ring on a CPU aws-lc's entropy source aborts on.";
+        };
+        bucket = mkOption {
+          type = types.nullOr types.nonEmptyStr;
+          default = null;
+          description = "Bucket holding signed system pointers and substitutes.";
+        };
+        at = mkOption {
+          type = types.nullOr (types.strMatching "([01][0-9]|2[0-3]):[0-5][0-9]");
+          default = null;
+          description = "Time of day in UTC to take the signed system pointer.";
+        };
+        pointerPublicKey = mkOption {
+          type = types.nullOr (types.strMatching "ssh-ed25519 [A-Za-z0-9+/]+={0,2}( [^\n\r]*)?");
+          default = null;
+          description = "SSH public key CI signs system pointers with.";
+        };
+        driverBuilds = lib.mkEnableOption "driver build archives on this test ring machine independently of testSigner";
+        testSigner = mkOption {
+          type = types.nullOr (types.strMatching "ssh-ed25519 [A-Za-z0-9+/]+={0,2}( [^\n\r]*)?");
+          default = null;
+          description = "SSH public key trusted as mac for driver pointers on a test machine alone.";
+        };
+        nixPublicKey = mkOption {
+          type = types.nullOr (types.strMatching "[^[:space:]:]+:[A-Za-z0-9+/]{43}=");
+          default = null;
+          description = "Nix public key CI signs substitutes with.";
+        };
+        credentialsFile = mkOption {
+          type = types.nullOr (types.addCheck file (p: !lib.hasPrefix "/nix/store/" p));
+          default = null;
+          description = "Runtime path to a root only AWS shared credentials file with a systems profile.";
+        };
+        endpointFile = mkOption {
+          type = types.nullOr (types.addCheck file (p: !lib.hasPrefix "/nix/store/" p));
+          default = null;
+          description = "Runtime path to a root only file containing the endpoint URL alone.";
+        };
+      };
+      upgrade = {
+        flake = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "git+ssh://git@github.com/monoflake/cloud?dir=machines/<name>";
+          description = "Flake the machine upgrades itself from each day, its own configuration; null for none.";
+        };
+        at = mkOption {
+          type = types.str;
+          default = "04:00";
+          example = "13:00";
+          description = "Time of day, in UTC, the machine checks its flake and switches to what it names.";
+        };
+        keyFile = mkOption {
+          type = types.nullOr file;
+          default = null;
+          description = "Path to a file containing the SSH key the machine reads a private flake on GitHub with.";
+        };
+      };
+      # The machine's place on the tailnet and whether it is an exit node, a peer relay or an app
+      # connector, docs/tailnet.md.
+      tailnet = {
+        routes = mkOption {
+          type = types.listOf (types.addCheck types.str (import ./network/cidr.nix { inherit lib; }));
+          default = [ ];
+          example = [ "198.51.100.7/32" ];
+          description = "IPv4 or IPv6 CIDRs advertised as subnet routes, replacing all manually configured subnet routes and enabling kernel forwarding when nonempty; emptying it does not withdraw routes already advertised, docs/tailnet.md.";
+        };
+        authKeyFile = mkOption {
+          type = types.nullOr file;
+          default = null;
+          description = "Path to a file containing a Tailscale auth key, used to join the tailnet at boot.";
+        };
+        exitNode = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Whether the machine advertises itself as a Tailscale exit node, forwarding with Tailscale's stateful filtering on, which the tailnet's admin has to approve before any traffic leaves through it; turning it off does not withdraw an advertisement already made, docs/tailnet.md.";
+        };
+        # Never beside an exit node or routes, whose flags clear the routes a connector learned.
+        connector = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Whether the machine advertises itself as a Tailscale app connector, forwarding the traffic for the domains the tailnet's policy names, which cannot be set beside exitNode or routes; turning it off does not withdraw an advertisement already made nor the routes it learned, docs/tailnet.md.";
+        };
+        # Never 0, which Tailscale reads as a random port the firewall could not open.
+        relayPort = mkOption {
+          type = types.nullOr (types.ints.between 1 65535);
+          default = null;
+          example = 40000;
+          description = "Fixed UDP port the machine serves as a Tailscale peer relay on, opened in its firewall and kept out of the range Linux gives a connection its own port from, which the tailnet's policy has to grant before any client relays through it; null for none, and removing the option does not stop the relay Tailscale already runs, docs/tailnet.md.";
+        };
+      };
+      driver = {
+        channel = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Whether to take the driver from its signed pointer through machine.update instead of package or override.";
+        };
+        enable = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Whether to run the machine's driver, driver-machine, as the service driver-machine, and its entry as the service driver-machine-entry.";
+        };
+        package = mkOption {
+          type = types.nullOr types.package;
+          default = null;
+          defaultText = lib.literalMD "the release `system/containers/manifest.lock` locks, or `null`";
+          description = "driver-machine package the services run; by default, where the driver is enabled and no override is set, the release system/containers/manifest.lock locks, this machine's architecture's archive fetched from GitHub Releases by its SHA-256, and null while the lock holds none.";
+        };
+        override = mkOption {
+          type = types.nullOr file;
+          default = null;
+          example = "/var/lib/driver-machine/dev/driver-machine";
+          description = "Path to a driver-machine binary the services run in place of a release, set on a test machine alone.";
+        };
+        bindings = mkOption {
+          type = types.listOf file;
+          default = [ ];
+          description = "Paths to files each containing a binding token for the driver.";
+        };
+        local = mkOption {
+          type = types.nullOr file;
+          default = null;
+          example = "/var/lib/driver-machine/artifacts";
+          description = "Directory the driver takes `file:` artifacts from, set on a test machine alone; null refuses them.";
+        };
+        entry = mkOption {
+          type = types.str;
+          default = "0.0.0.0:36879";
+          example = "127.0.0.1:36879";
+          description = "Address and port the entry listens on, plain HTTP, held by the socket driver-machine-entry.socket across the service driver-machine-entry's restart; every address by default, as the driver's, so a bound host's control reaches it at its private address, and the firewall keeps the port from the public interface.";
+        };
+        plain = mkOption {
+          type = types.nullOr (types.strMatching "http://[^/?#@]+");
+          default = null;
+          example = "http://host.docker.internal:8787";
+          description = "Origin, `http://` and a host and port, the driver may fetch an artifact from over plain HTTP, set on a local machine alone; null refuses every plain address.";
+        };
+      };
+      tunnel = {
+        enable = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Whether to run a quick Cloudflare Tunnel, cloudflared, on a random trycloudflare.com address in front of the entry as the service tunnel, its address written to /run/tunnel/address.";
+        };
+        host = mkOption {
+          type = types.str;
+          example = "0a1b2c3d.b1";
+          description = "Host every request through the tunnel is rewritten to, the deployment's address `<id in 8 hex>.b<binding>` the entry chooses by.";
+        };
+        origin = mkOption {
+          type = types.str;
+          default = "http://${
+            lib.replaceStrings [ "0.0.0.0:" ] [ "127.0.0.1:" ] config.machine.driver.entry
+          }";
+          defaultText = lib.literalExpression ''"http://''${config.machine.driver.entry}", every address written as loopback'';
+          description = "URL the tunnel sends requests to, the entry on loopback by default.";
+        };
+        bound.enable = mkOption {
+          type = types.bool;
+          default = config.machine.driver.enable;
+          defaultText = lib.literalExpression "config.machine.driver.enable";
+          description = "Whether to run the named tunnel `driver-machine bind` gives, with no ingress rules, as the service bound-tunnel, and hold the private address it gives on the interface tunnel0 as the service bound-address; each waits until the host is bound, and both start again when it is bound again.";
+        };
+      };
+    };
+  };
+
+  config.assertions = [
+    {
+      assertion = config.machine.conform.enable -> config.machine.driver.enable;
+      message = "machine.conform needs machine.driver.enable, as conform runs beside the live driver.";
+    }
+  ];
+}
