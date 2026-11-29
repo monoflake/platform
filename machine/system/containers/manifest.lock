@@ -1,9 +1,9 @@
 # Written by `mise run update` from manifest.toml and its sources' releases, the
 # workspace's scripts/deps/releases.res; edited by hand, it is written over at the next
-# update. Its sources are monoflake/runtime and monoflake/driver.
-source = "monoflake/runtime"
+# update. Its sources are monoflake/platform and monoflake/platform.
+source = "monoflake/platform"
 
-# https://github.com/monoflake/runtime/releases/tag/2026.11.23
+# https://github.com/monoflake/platform/releases/tag/2026.11.23
 [workerd]
 version = "1.20261121.1"
 release = "2026.11.23"
@@ -16,7 +16,7 @@ sha256 = "b0a49c76179385d99d2ec5360ea3a9b9eac09145125f0569291f5971709fe245"
 url = "https://github.com/monoflake/runtime/releases/download/2026.11.23/workerd-1.20261121.1-linux-aarch64.tar"
 sha256 = "d6d919984387d1fd1c81b9879010294029b80f8ac4be22971583d654a37be8c9"
 
-# https://github.com/monoflake/runtime/releases/tag/2026.11.23
+# https://github.com/monoflake/platform/releases/tag/2026.11.23
 [wasmtime]
 version = "51.0.0"
 release = "2026.11.23"
