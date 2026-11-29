@@ -1,9 +1,12 @@
-# Weekly or by hand, builds each runtime upstream released past the delay that no release here
-# holds, pushes it to Docker Hub and releases it by the workspace's scripts/release, under runtime-
-# tags.
+# Weekly, by hand or on a push changing an image or a pin, builds each runtime upstream released
+# past the delay that no release here holds, pushes it to Docker Hub and releases it by the
+# workspace's scripts/release, under runtime- tags.
 name: runtime-publish
 
 on:
+  push:
+    branches: [main]
+    paths: ["runtime/images/**", "runtime/scripts/pins.res"]
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:
