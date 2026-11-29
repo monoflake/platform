@@ -133,7 +133,7 @@ pub const STANDS: [DeploymentIsolation; 2] =
 pub struct Functions<K> {
 	/// The container kind.
 	pub containers: K,
-	/// workerd's image, monoflake/runtime's OCI archive on the machine.
+	/// workerd's image, the runtimes' OCI archive on the machine.
 	pub workerd: PathBuf,
 	/// Where the driver keeps each binding's sockets, `<slots>/<namespace>/`, RFC rt6gi.
 	pub slots: PathBuf,

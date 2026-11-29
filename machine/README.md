@@ -8,7 +8,7 @@ A system tuned for OCI container runtimes.
 Start one from the template:
 
 ```sh
-nix flake init -t github:monoflake/machine#machine
+nix flake init -t "github:monoflake/platform?dir=machine#machine"
 ```
 
 Then set the disk, the memory, your SSH key and the [names and labels](docs/names.md) in

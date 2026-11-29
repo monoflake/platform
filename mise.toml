@@ -70,7 +70,7 @@ run = 'rescript build > /dev/null && node model/built.res.mjs ${usage_blocks:+--
 description = "Build an app's Worker with wrangler and deploy it to a test machine through its driver or a control: `deploy <directory> <target> [--app <id>] [--binding <id>] [--component storage --organization <id>] [--secrets <A,B>] [--network <http,tcp>] [--ingress <domain:name|mount:scope|binding>]... [--dry-run]`, or `deploy <control target> --forget <id> [--dry-run], or deploy <target> --retire <id> [--dry-run]`"
 usage = '''
 arg "<directory>" help="The app's directory, its wrangler configuration and its packages installed; or the target for --forget or --retire"
-arg "[target]" help="The machine as ssh reaches it, root@machine.example, or local for monoflake/machine's local machine; or control:<origin>, a control, its operator's secret in CONTROL_OPERATOR"
+arg "[target]" help="The machine as ssh reaches it, root@machine.example, or local for the machine's local machine; or control:<origin>, a control, its operator's secret in CONTROL_OPERATOR"
 flag "--forget <id>" help="Remove an app that never ran, its id in 8 lowercase hex digits, taking only a control target"
 flag "--retire <id>" help="Stop, delete and remove an app that ran, its id in 8 lowercase hex digits, on a control or a machine target"
 flag "--app <id>" help="The app's id in 8 lowercase hex digits, to deploy it again; a new app, its id drawn and printed, unless given"
@@ -114,7 +114,7 @@ run = 'rescript build code/tools/deploy > /dev/null && node code/tools/deploy/sr
 [tasks.conform]
 description = "Run the kinds' samples against the driver a test machine runs, on a second driver beside it, and report: `conform <target> --app <id> [--kind <kind>] [--gateway <origin>] [--dry-run]`"
 usage = '''
-arg "<target>" help="The machine as ssh reaches it, root@machine.example, or local for monoflake/machine's local machine"
+arg "<target>" help="The machine as ssh reaches it, root@machine.example, or local for the machine's local machine"
 flag "--app <id>" help="Hello's id in 8 lowercase hex digits, as its deploy printed it" required=#true
 flag "--kind <kind>" help="Only this directory of tests/kinds/, a partial run writing no snapshot"
 flag "--gateway <origin>" help="A gateway hello is asked through, at /v1/hello/, in place of the machine's tunnel"
@@ -135,7 +135,7 @@ run = 'rescript build code/tools/deploy > /dev/null && rescript build code/tools
 [tasks.lose]
 description = "Stop a test machine's driver while hello is asked through its entry and tunnel, start it again and report: `lose <target> --app <id> [--gateway <origin>] [--dry-run]`"
 usage = '''
-arg "<target>" help="The machine as ssh reaches it, root@machine.example, or local for monoflake/machine's local machine"
+arg "<target>" help="The machine as ssh reaches it, root@machine.example, or local for the machine's local machine"
 flag "--app <id>" help="Hello's id in 8 lowercase hex digits, as its deploy printed it" required=#true
 flag "--gateway <origin>" help="A gateway hello is asked through, at /v1/hello/, in place of the machine's tunnel"
 flag "-n --dry-run" help="Ask the machine, the entry and the tunnel, and stop nothing"
@@ -146,7 +146,7 @@ run = 'rescript build code/tools/lose > /dev/null && node code/tools/lose/src/ma
 [tasks.replace]
 description = "Restart a test machine's driver, entry and containerd and copy a new build in while hello is asked through its entry and tunnel, and report: `replace <target> --app <id> [--gateway <origin>] [--no-build | --during <command>] [--dry-run]`"
 usage = '''
-arg "<target>" help="The machine as ssh reaches it, root@machine.example, or local for monoflake/machine's local machine"
+arg "<target>" help="The machine as ssh reaches it, root@machine.example, or local for the machine's local machine"
 flag "--no-build" help="Restart the units alone, and build and copy nothing"
 flag "--during <command>" help="Run this command here as the one action under load, in place of every other"
 flag "--app <id>" help="Hello's id in 8 lowercase hex digits, as its deploy printed it" required=#true

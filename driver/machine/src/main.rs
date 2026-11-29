@@ -138,7 +138,7 @@ struct Arguments {
 	/// The most an artifact may be, in bytes.
 	#[arg(long, value_name = "bytes")]
 	largest: u64,
-	/// workerd's image, the OCI archive monoflake/runtime releases, which a function runs on.
+	/// workerd's image, the OCI archive the runtimes release, which a function runs on.
 	#[arg(long, value_name = "archive", default_value = "/etc/driver-machine/images/workerd.tar")]
 	workerd: PathBuf,
 }

@@ -28,7 +28,7 @@ type process
 @val external process: process = "process"
 @set external setExitCode: (process, int) => unit = "exitCode"
 
-/** This repository, monoflake/machine, wherever the script is compiled from. */
+/** The machine, monoflake/platform's machine/, wherever the script is compiled from. */
 let root = join([fileURLToPath(importMetaUrl), "..", ".."])
 
 let container = "machine-builder"

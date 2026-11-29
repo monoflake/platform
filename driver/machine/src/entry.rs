@@ -221,7 +221,7 @@ pub(crate) fn kind(listed: &[Listed], id: u32) -> Option<Kind> {
 	let mine = listed.iter().find(|l| l.labels.get(RUNS).and_then(|r| labeled(r)) == Some(id))?;
 	match mine.labels.get(KIND).map(String::as_str) {
 		// The storage component is admitted on an app's provisional path, so the organization's
-		// gateway reaches it, until monoflake/driver's draft RFC 3txyw decides how.
+		// gateway reaches it, until the driver's draft RFC 3txyw decides how.
 		Some("component") if mine.labels.get(COMPONENT).map(String::as_str) == Some(STORAGE) => {
 			Some(Kind::App)
 		}
@@ -259,7 +259,7 @@ pub(crate) fn allowed(
 		.and_then(|s| s.labels.get(REACHING))
 		.is_some_and(|reaching| reaching.split(',').any(|r| labeled(r) == Some(named.id)));
 	// The compute component reaches its own binding's apps, the source found among that binding's
-	// containers alone, until monoflake/driver's draft RFC 3txyw decides how.
+	// containers alone, until the driver's draft RFC 3txyw decides how.
 	let computes = source.is_some_and(|s| {
 		s.labels.get(KIND).map(String::as_str) == Some("component")
 			&& s.labels.get(COMPONENT).map(String::as_str) == Some(COMPUTE)

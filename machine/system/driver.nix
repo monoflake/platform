@@ -1,4 +1,4 @@
-# The machine's driver, monoflake/driver's driver-machine, root under every hardening that leaves
+# The machine's driver, the driver's driver-machine, root under every hardening that leaves
 # containerd, its network namespaces and btrfs quota groups working, its RFC 8c0rg.
 {
   config,
@@ -266,7 +266,7 @@ in
     };
     users.groups.${group} = { };
 
-    # A test machine's override is copied in by monoflake/driver's `dev`, which rsync carries.
+    # A test machine's override is copied in by the driver's `dev`, which rsync carries.
     environment.systemPackages = lib.mkIf (cfg.override != null) [ pkgs.rsync ];
   };
 }

@@ -4,7 +4,7 @@ title: 'Until the repositories release, one built on another checks it out in CI
 status: landed
 supersedes: []
 blocked-by: [7ykg6]
-commits: [workspace@78471756, monoflake/driver@cf0a35a0]
+commits: [workspace@78471756, monoflake/platform@3f93639d]
 references: []
 ---
 

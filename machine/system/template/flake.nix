@@ -2,7 +2,7 @@
   description = "NixOS configuration for a Linux container host";
 
   inputs = {
-    machine.url = "github:monoflake/machine";
+    machine.url = "github:monoflake/platform?dir=machine";
     nixpkgs.follows = "machine/nixpkgs";
   };
 

@@ -40,7 +40,7 @@ pub struct Config {
 pub enum Instance {
 	/// The machine's NixOS system.
 	System,
-	/// The machine's driver, monoflake/driver's driver-machine.
+	/// The machine's driver, the driver's driver-machine.
 	Driver,
 }
 

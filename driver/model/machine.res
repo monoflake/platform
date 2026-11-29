@@ -1,6 +1,6 @@
 /**
  * driver(machine), what a machine of a provider's or at home gives, RFC vr5lw. A machine's NixOS
- * is monoflake/machine's and its isolate runtimes' images monoflake/runtime's, RFC m7rkq.
+ * is the machine's and its isolate runtimes' images the runtimes', RFC m7rkq.
  */
 let rust = (name, major): Libraries.taken => {language: #rust, name, major}
 
@@ -9,7 +9,7 @@ let driver: Made.driver = {
   management: #rust,
   managementTakes: [rust("rustix", "1"), rust("blake3", "1")],
   implements: [
-    // workerd in a container of the binding's for each deployment, from monoflake/runtime's image.
+    // workerd in a container of the binding's for each deployment, from the runtimes' image.
     {
       kind: #function,
       contract: "deployments",

@@ -13,7 +13,7 @@ let
   metrics = "127.0.0.1:20241";
   named = "127.0.0.1:20242";
   address = "/run/tunnel/address";
-  # What `driver-machine bind` writes under the driver's state, monoflake/driver's `src/bind.rs`.
+  # What `driver-machine bind` writes under the driver's state, the driver's `src/bind.rs`.
   bound = "/var/lib/driver-machine/state/bound";
   # The interface holding the host's private address, which the tunnel's route announces, named so
   # the `tun*` NixOS's dhcpcd.conf denies passes it over, and binding restarts no network service.

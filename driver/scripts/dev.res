@@ -14,7 +14,7 @@ let directory = "/var/lib/driver-machine/dev"
 let installed = `${directory}/${Archive.package}`
 /** Where the build waits on a channel machine until it is laid out as a version. */
 let staged = `${installed}.stage`
-/** The updater's directory of versions, `current` and `previous`, monoflake/machine's
+/** The updater's directory of versions, `current` and `previous`, the machine's
  * system/nix/update. */
 let channel = "/var/lib/driver"
 let service = "driver-machine"
@@ -39,7 +39,7 @@ let kept = [
   "ControlPersist=120",
 ]
 
-/** `local` is monoflake/machine's local machine, its sshd on port 2222 of localhost and its host
+/** `local` is the machine's local machine, its sshd on port 2222 of localhost and its host
  * key made in its container, so it is not checked, as a virtual machine's tools do on localhost. */
 let named =
   Base.args->Array.slice(~start=2)->Array.find(a => !(a->String.startsWith("--")))
@@ -71,7 +71,7 @@ let remote = (host, command) => {
     : None
 }
 
-/** Builder in monoflake/machine owns the duration format used here. */
+/** Builder in the machine owns the duration format used here. */
 let timed = (name, run, said) => {
   let started = Date.now()
   let result = run()
@@ -85,7 +85,7 @@ let timed = (name, run, said) => {
 
 /** What a machine's driver runs, read without changing anything: a path of the local copy, the
  * channel's `current` with or without the `mac` signer the updater trusts, or a store path. The
- * signers file is the one the updater's own configuration names, monoflake/machine's
+ * signers file is the one the updater's own configuration names, the machine's
  * system/nix/update/default.nix. */
 type kind = Local | Channel | Untrusted | Store
 let probing = (~installed=installed, ~root=channel) =>

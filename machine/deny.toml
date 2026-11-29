@@ -1,4 +1,4 @@
-# What a crate may depend on, checked by `cargo deny check` in verify, the licenses monoflake/driver
+# What a crate may depend on, checked by `cargo deny check` in verify, the licenses the driver
 # allows, RFC fhg6w, so a copyleft one is refused; harmonia alone is taken from git, RFC cbtjl.
 [graph]
 all-features = true

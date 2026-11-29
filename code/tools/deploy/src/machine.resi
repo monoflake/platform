@@ -7,7 +7,7 @@
 type target = {host: string, options: array<string>}
 
 /**
- * A target by the name ssh takes, `local` being monoflake/machine's local machine on port 2222 of
+ * A target by the name ssh takes, `local` being the machine's local machine on port 2222 of
  * localhost, its host key unchecked as it is made in its container.
  */
 let target: string => target

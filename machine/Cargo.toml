@@ -10,7 +10,7 @@ rust-version = "1.95"
 publish = false
 license = "MIT OR Apache-2.0"
 
-# Every crate takes these by `[lints] workspace = true`, as monoflake/driver's do, but
+# Every crate takes these by `[lints] workspace = true`, as the driver's do, but
 # system/nix/update/abort, whose copy allows `unsafe_code`, RFC cbtjl item 10.
 [workspace.lints.rust]
 unsafe_code = "forbid"

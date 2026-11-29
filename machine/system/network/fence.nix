@@ -1,4 +1,4 @@
-# The fence around the driver's containers, monoflake/driver's RFC p95sv; this module writes every
+# The fence around the driver's containers, the driver's RFC p95sv; this module writes every
 # rule and the driver writes only the elements of `inet fence`'s set `reaching`, docs/fence.md.
 {
   config,

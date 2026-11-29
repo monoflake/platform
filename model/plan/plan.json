@@ -3,15 +3,15 @@
 		{
 			"id": "entry-storage-admission",
 			"defect": true,
-			"says": "monoflake/driver's entry admits the storage component from outside a binding's subnet on an app's provisional path, `Host {id}.b{binding}`, storage alone among components, so the organization's gateway reaches `/v1/storage/...`; provisional until monoflake/driver's draft RFC 3txyw decides how the entry tells the gateway's traffic from another's, thread fifth's step 4",
+			"says": "the driver's entry admits the storage component from outside a binding's subnet on an app's provisional path, `Host {id}.b{binding}`, storage alone among components, so the organization's gateway reaches `/v1/storage/...`; provisional until the driver's draft RFC 3txyw decides how the entry tells the gateway's traffic from another's, thread fifth's step 4",
 			"holds": {
-				"owes": "monoflake/driver's RFC 3txyw decided, and the admission replaced by what it decides"
+				"owes": "the driver's RFC 3txyw decided, and the admission replaced by what it decides"
 			}
 		},
 		{
 			"id": "labels-before-made",
 			"defect": true,
-			"says": "A container made before a label it is read by was written carries none, as monoflake/driver's `driver.component` and `driver.sockets` from e13e6eb3: an old storage is not admitted by the entry and keeps a stale data.sock across a reboot until it is made again, and deploy sends nothing for a version already running, so a person retires and redeploys it; thread fifth's verification, finding a",
+			"says": "A container made before a label it is read by was written carries none, as the driver's `driver.component` and `driver.sockets` from e13e6eb3: an old storage is not admitted by the entry and keeps a stale data.sock across a reboot until it is made again, and deploy sends nothing for a version already running, so a person retires and redeploys it; thread fifth's verification, finding a",
 			"holds": {
 				"owes": "a driver start or a deploy of the same version making again a container missing a label its kind writes, with a test of one made before it"
 			}
@@ -19,7 +19,7 @@
 		{
 			"id": "handover-reboot-both-start",
 			"defect": true,
-			"says": "A reboot during a handover, before the old container is removed, starts both storage containers, and the second one's prepare removes the first one's data.sock, so which serves depends on the order they are listed; the ground of the next slice's handover spec, monoflake/driver's model/protocol/handover.tla from thread fifth's step 10; thread fifth's verification, finding b",
+			"says": "A reboot during a handover, before the old container is removed, starts both storage containers, and the second one's prepare removes the first one's data.sock, so which serves depends on the order they are listed; the ground of the next slice's handover spec, the driver's model/protocol/handover.tla from thread fifth's step 10; thread fifth's verification, finding b",
 			"holds": {
 				"owes": "handover.tla modeling a crash between the new container's start and the old one's removal, and the restart keeping one storage serving, with a test"
 			}
@@ -35,7 +35,7 @@
 		{
 			"id": "slot-sockets-released",
 			"defect": true,
-			"says": "monoflake/driver keeps each deployment's object bucket slot sockets and fill.json until a deploy's delete reaches them; a released machine item or an ended binding leaves them, served again at the next start, and fill.json is written in place, so a crash mid-write leaves a slot unserved until a redeploy; found by thread fifth's second slice review",
+			"says": "the driver keeps each deployment's object bucket slot sockets and fill.json until a deploy's delete reaches them; a released machine item or an ended binding leaves them, served again at the next start, and fill.json is written in place, so a crash mid-write leaves a slot unserved until a redeploy; found by thread fifth's second slice review",
 			"holds": {
 				"owes": "the sockets removed with a released item or an ended binding, and fill.json written by rename"
 			}
@@ -67,7 +67,7 @@
 		{
 			"id": "slot-socket-table",
 			"defect": true,
-			"says": "monoflake/driver's `machine/src/served/slot.rs` keeps each binding's socket task in a static table checked only by `is_finished`: a socket file deleted while its task runs is not bound again until the driver restarts, an aborted task leaves workerd's open connections served, to that binding alone, and each task holds the `Driver`, so a second one in one process serves nothing of its own; and a binding still on a decimal namespace whose last container is swept while its database stays gets a second socket at the hex path, the decimal one served until the driver restarts; found by thread fifth's step 2 review and its verification",
+			"says": "the driver's `machine/src/served/slot.rs` keeps each binding's socket task in a static table checked only by `is_finished`: a socket file deleted while its task runs is not bound again until the driver restarts, an aborted task leaves workerd's open connections served, to that binding alone, and each task holds the `Driver`, so a second one in one process serves nothing of its own; and a binding still on a decimal namespace whose last container is swept while its database stays gets a second socket at the hex path, the decimal one served until the driver restarts; found by thread fifth's step 2 review and its verification",
 			"holds": {
 				"owes": "a socket bound again when its file is gone, its connections ended with its item, and the table owned by the driver"
 			}
@@ -75,7 +75,7 @@
 		{
 			"id": "slot-database-contract",
 			"defect": true,
-			"says": "`env.database` on a machine, monoflake/driver's `machine/function/src/config/database.mjs`, offers `execute` alone, with no `rewind`, and a refusal reaches the function as the contract's reason in an error's message text; RFC ahcrp has it speak the database product's contract, one with the kind's, held to `execute` by thread fifth's bounds",
+			"says": "`env.database` on a machine, the driver's `machine/function/src/config/database.mjs`, offers `execute` alone, with no `rewind`, and a refusal reaches the function as the contract's reason in an error's message text; RFC ahcrp has it speak the database product's contract, one with the kind's, held to `execute` by thread fifth's bounds",
 			"holds": {
 				"owes": "every operation of the database contract and its refusal as a value the function reads"
 			}
@@ -267,7 +267,7 @@
 			"says": "driver(machine) answers `clock` with `set` and `describe`: a persisted table, due rows fired on start, a row deleted after a 2xx, RFC p6fg3",
 			"after": ["clock-contract"],
 			"holds": {
-				"owes": "the clock in monoflake/driver"
+				"owes": "the clock in the driver"
 			}
 		},
 		{
@@ -499,7 +499,7 @@
 		},
 		{
 			"id": "release-by-run",
-			"says": "monoflake/driver's release publishes the build a run already rehearsed, named by its run id, and refuses a hash not recorded, ending the second build of driver-single-build",
+			"says": "the driver's release publishes the build a run already rehearsed, named by its run id, and refuses a hash not recorded, ending the second build of driver-single-build",
 			"delivers": ["driver-archive"],
 			"holds": {
 				"committed": {

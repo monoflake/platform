@@ -18,7 +18,7 @@ commits:
   - monoflake/platform@fed973cb
   - monoflake/platform@6a1f095c
   - monoflake/platform@a0ddb331
-  - monoflake/machine@7ee1eef2
+  - monoflake/platform@b4ff3079
 references:
   - url: https://github.com/WebAssembly/spec/tree/main/interpreter
     took: 'a case written as a script of steps, as a .wast script is'

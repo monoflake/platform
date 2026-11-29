@@ -4,7 +4,7 @@
  */
 module Contracts = Envelope.Contracts
 
-/** Builder in monoflake/machine owns the duration format used here. */
+/** Builder in the machine owns the duration format used here. */
 let timed = async (name, run, said) => {
   let started = Date.now()
   let result = await run()

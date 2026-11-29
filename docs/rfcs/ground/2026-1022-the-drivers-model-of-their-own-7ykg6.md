@@ -8,7 +8,7 @@ commits:
   [
     monoflake/platform@a3522b04,
     monoflake/platform@f66866b5,
-    monoflake/driver@227c46e9,
+    monoflake/platform@fd5122ad,
     monoflake/cloud@c87f9e29,
     monoflake/cloud@3ba7e857,
   ]

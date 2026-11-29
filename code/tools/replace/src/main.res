@@ -15,7 +15,7 @@ let warm = 1000.
 let lead = 3000.
 let pause = 5000.
 
-/** The build copied in, as monoflake/driver's `dev` does it, its restarts included. */
+/** The build copied in, as the driver's `dev` does it, its restarts included. */
 let build = "a new build copied in by dev"
 
 let say = line => Console.log(`replace: ${line}`)

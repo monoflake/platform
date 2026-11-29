@@ -6,7 +6,7 @@ supersedes: []
 blocked-by: []
 commits:
   - monoflake/platform@20947d1a
-  - monoflake/driver@ffc398cb
+  - monoflake/platform@cf578946
 references: []
 ---
 

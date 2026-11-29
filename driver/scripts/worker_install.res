@@ -1,4 +1,4 @@
-/*** The shared Worker installation primitives owned by monoflake/driver. */
+/*** The shared Worker installation primitives owned by the driver. */
 @module("node:path") external basename: string => string = "basename"
 @module("node:path") @variadic external join: array<string> => string = "join"
 @module("node:fs") external readFileSync: (string, @as("utf8") _) => string = "readFileSync"

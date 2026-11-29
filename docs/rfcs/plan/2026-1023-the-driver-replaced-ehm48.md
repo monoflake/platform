@@ -7,8 +7,8 @@ blocked-by: [rmll5]
 commits:
   [
     monoflake/platform@0a2ab236,
-    monoflake/driver@107182ce,
-    monoflake/machine@3a180425,
+    monoflake/platform@c53f4c8c,
+    monoflake/platform@d4af4d3a,
     monoflake/cloud@298752d7,
   ]
 references: []

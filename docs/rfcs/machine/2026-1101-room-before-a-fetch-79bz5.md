@@ -5,7 +5,7 @@ status: landed
 supersedes: []
 blocked-by: []
 commits:
-  - monoflake/machine@04b3a0da
+  - monoflake/platform@228c2a46
   - monoflake/cloud@54d3f914
   - monoflake/cloud@cbaf60a9
   - monoflake/cloud@4953f7b1
