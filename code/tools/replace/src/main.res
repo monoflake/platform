@@ -257,7 +257,7 @@ let main = async () => {
         Host.setExitCode(Host.process, 1)
       | Ok(binding) =>
         let tunnel = Through.chosen(~gateway, ~tunnel=await remote(target, Live.tunnel))
-        let dev = Here("mise", ["run", "//repos/monoflake/driver:dev", named])
+        let dev = Here("mise", ["-C", "driver", "run", "dev", named])
         let actions = switch during {
         | Some(command) => [(command, Here("sh", ["-c", command]))]
         | None =>

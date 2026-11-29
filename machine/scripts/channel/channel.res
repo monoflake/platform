@@ -20,7 +20,7 @@ let profile = `${profiles}/default`
 let installer = `${profiles}/per-user/root`
 let installed = `${installer}/profile`
 let rootLink = "/var/root/.nix-profile"
-let macCommand = "mise run //repos/monoflake/machine:channel mac"
+let macCommand = "mise -C repos/monoflake/platform/machine run channel mac"
 let text = (json, key) =>
   json->JSON.Decode.object->Option.flatMap(d => d->Dict.get(key))->Option.getOrThrow
 let string = json => json->JSON.Decode.string->Option.getOrThrow

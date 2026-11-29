@@ -23,7 +23,7 @@ from the lock**. It moves only when the lock moves. CI takes its client through 
 its daemon through `channel daemon`; `nix-installer` only bootstraps. The author's Mac takes its
 client through the mise path and runs upstream Nix installed by NixOS/nix-installer, never
 Determinate Nix, its version held by root's default profile. Only
-`mise run //repos/monoflake/machine:channel mac` changes it, asking for sudo when the daemon differs
+`mise -C repos/monoflake/platform/machine run channel mac` changes it, asking for sudo when the daemon differs
 from the channel, as the resolver's warning says. It installs by name, keeping nss-cacert, and
 restarts the daemon. Once the profile's client and the daemon are the channel's version and a fresh
 derivation builds, it keeps one generation back and nothing older; the installer's original root

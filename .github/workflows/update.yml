@@ -18,4 +18,7 @@ jobs:
     uses: canmi-labs/workspace/.github/workflows/update-repository.yml@main
     with:
       path: monoflake/platform
+      # The machine's flake moves by nix, and its check is woken once the move is pushed.
+      nix: true
       prepare: mise run prepare
+      wake: machine-check.yml

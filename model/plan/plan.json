@@ -387,7 +387,9 @@
 			"id": "bad-answer",
 			"says": "A driver's answer that does not decode is answered `bad_answer`, failure `unavailable`, on every control operation that calls a driver, apart from `unreachable`, which keeps meaning the host did not answer",
 			"holds": {
-				"committed": { "commit": "76f5347b" }
+				"committed": {
+					"commit": "76f5347b"
+				}
 			}
 		},
 		{
@@ -468,6 +470,166 @@
 			"says": "Storage runs on a machine alone; driver(cloudflare) has no storage product and an app's object_bucket slot is filled only on a machine; thread fifth's second slice, not done",
 			"holds": {
 				"owes": "storage deployed on Cloudflare and an app's slot reaching it there"
+			}
+		},
+		{
+			"id": "machine-keeps-runtime-up",
+			"parked": true,
+			"says": "A deployment on a machine stays running without a call asking: its task gone or stopped by anything but a stop call is started again with its secrets, workerd being the runtime the platform provides and an image's process with a restart backoff, and only a stop call leaves one stopped",
+			"holds": {
+				"owes": "a supervising loop in machine/container, today a killed workerd stays stopped until a redeploy, seen on okra on 2026-11-02"
+			}
+		},
+		{
+			"id": "machine-rewind-by-wal",
+			"parked": true,
+			"says": "A machine keeps a `database` item's 30-day rewind by its WAL archive and serves `rewind`, where it serves `execute` alone until then, due before the author declares the platform keeps data",
+			"holds": {
+				"owes": "the WAL archive and `rewind` in driver-machine, today rewinds.json waits in conform"
+			},
+			"why": "vr5lw"
+		},
+		{
+			"id": "machine-database-bounds",
+			"parked": true,
+			"says": "A machine bounds a `database` item's temp storage and gives each query a deadline, due before any other tenant's SQL runs, since temp tables and temp triggers lie in memory outside its capacity, kept across batches and lost at a restart, no query ends by itself, and nothing bounds the memory of `rows`, the encoded answer or `randomblob`. Found by reading and not run: parked calls may stall tokio's blocking pool machine-wide, and removing an item may hang `subvolume sync` under the `lists` lock of every binding. A batch dirtying more than `ROOM` meets EDQUOT and answers `fault`, not `storage_full`, the bound counts `size` while the qgroup is `size + ROOM`, and SQLite's limits beyond variables, expression depth and compound selects, as result columns, FROM terms and function arguments, answer `invalid` where `lib.rs` says `beyond_limit`",
+			"holds": {
+				"owes": "the authorizer or a heap limit on temp storage, a bound on what a query's answer holds in Rust as well as in SQLite's heap, and a progress handler in machine/database, its deadline a value the author fixes; `ROOM` and the bound as they are until then"
+			}
+		},
+		{
+			"id": "release-by-run",
+			"says": "monoflake/driver's release publishes the build a run already rehearsed, named by its run id, and refuses a hash not recorded, ending the second build of driver-single-build",
+			"delivers": ["driver-archive"],
+			"holds": {
+				"committed": {
+					"commit": "99903d58"
+				}
+			}
+		},
+		{
+			"id": "compat-versions",
+			"says": "A driver's description reports the interface versions it implements, and the control refuses a driver outside the range it speaks",
+			"holds": {
+				"committed": {
+					"commit": "90b35274"
+				}
+			}
+		},
+		{
+			"id": "egress-map",
+			"parked": true,
+			"says": "The driver writes a per-deployment egress map into the machine's filter, from each deployment's `network`, adding it as the deployment deploys and removing it as it deletes, elements only and never a rule",
+			"holds": {
+				"owes": "the author's word"
+			},
+			"why": "p95sv",
+			"waits": "author"
+		},
+		{
+			"id": "adopt-object-database",
+			"parked": true,
+			"says": "driver(cloudflare) adopts `object` and `database` as it adopts `function`, which management.res answers beyond_host until the D1 wiring lands",
+			"holds": {
+				"owes": "adoption of both kinds"
+			},
+			"why": "vbg0u"
+		},
+		{
+			"id": "binding-names-declared",
+			"defect": true,
+			"says": "`{app}.b{binding}` is admitted only where a deployment declares it, not for every deployment",
+			"holds": {
+				"owes": "the entry admitting declared names alone"
+			},
+			"why": "3txyw"
+		},
+		{
+			"id": "driver-wrangler-retired",
+			"parked": true,
+			"says": "The driver's Wrangler calls, installing and deploying its Workers, D1 and R2 from the local command line, are not moved to cf: the console operates the platform through its online API and replaces them, by the author's word; until then they stay as they are",
+			"holds": {
+				"owes": "the author's word"
+			},
+			"waits": "author"
+		},
+		{
+			"id": "boot-on-root-rest",
+			"parked": true,
+			"says": "A machine with /boot on its root's device brings /boot to rest, by EXT4_IOC_CHECKPOINT or freezing the root, before recording its pointer; until then its update is refused daily with the pointer unrecorded, the one exception model/protocol/update.tla's Converges names, RFC w0w82",
+			"holds": {
+				"owes": "the author's word"
+			},
+			"waits": "author"
+		},
+		{
+			"id": "host-firewall",
+			"parked": true,
+			"says": "`table inet filter` is declared by the machine's module in place of NixOS's firewall, with its zones checked by reverse path, `fib saddr . iif oif missing drop`, and a default drop on the public interface, so nothing comes in from the public network, SSH included; system/base/network.nix still enables NixOS's own firewall",
+			"holds": {
+				"owes": "the author's word"
+			},
+			"why": "p95sv",
+			"waits": "author"
+		},
+		{
+			"id": "filter-activation",
+			"parked": true,
+			"says": "The filter's activation is tried then kept: it is started by the rules' text changing and never by a store path, a failed apply never cancels the previous rollback's timer, nothing becomes the boot default before it is confirmed, and a failed rollback is reported as a failure",
+			"after": ["host-firewall"],
+			"holds": {
+				"owes": "the author's word"
+			},
+			"why": "p95sv",
+			"waits": "author"
+		},
+		{
+			"id": "firewall-points",
+			"parked": true,
+			"says": "Three points of the filter are settled into rules as it is built: whether Tailscale keeps writing its own rules beside the table or the table holds the one it needs, whether the bridge plugin's masquerade stays the plugin's or moves into the table, and how a deployment's `network` is written as addresses and ports",
+			"after": ["host-firewall"],
+			"holds": {
+				"owes": "the author's word"
+			},
+			"why": "p95sv",
+			"waits": "author"
+		},
+		{
+			"id": "region-substituters",
+			"parked": true,
+			"says": "A machine option with the values `global` and `china` sets the substituters, `china` taking a mainland mirror first, then the NixOS cache, then the bucket, and `global` the NixOS cache then the bucket, with require-sigs on, so ivy and dusk drop their hand-written mirror; machine.region in system/options.nix selects nothing today",
+			"holds": {
+				"owes": "the author's word"
+			},
+			"why": "mgzfp",
+			"waits": "author"
+		},
+		{
+			"id": "address-discovery-rust",
+			"parked": true,
+			"says": "The address discovery is a Rust crate under system/network/addresses/, reading interface addresses over netlink, the trace over an HTTP client bound to each family and names through a resolver crate, and discover.sh, parse.jq and tests.sh go once it has taken a pointer on okra, sora and oak; it waits on the author choosing Tailscale's netcheck, its LocalAPI or a STUN client",
+			"holds": {
+				"owes": "the author's choice among netcheck, LocalAPI and STUN"
+			},
+			"why": "cbtjl",
+			"waits": "author"
+		},
+		{
+			"id": "seed-rust",
+			"parked": true,
+			"says": "The seed's render and boot are a Rust crate and their shell under system/base/seed/ is removed",
+			"holds": {
+				"owes": "the crate, and the shell removed"
+			},
+			"why": "cbtjl"
+		},
+		{
+			"id": "extlinux-durable",
+			"says": "A machine booted by extlinux writes its new boot files and syncs them before the boot default changes, by a patched extlinux builder in the machine's module, so a power cut inside the switch boots the old generation or the new one whole; model/protocol/powercut.tla's DEFAULT_BEFORE_REST is the order it closes",
+			"holds": {
+				"committed": {
+					"commit": "250e9679"
+				}
 			}
 		}
 	]
