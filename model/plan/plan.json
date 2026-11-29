@@ -347,7 +347,7 @@
 		{
 			"id": "github-app-deploys",
 			"parked": true,
-			"says": "On our own machines a GitHub App takes over what a workflow does now, deploying a repository on its webhooks as a vendor's integration does; what it does first stays open in the canmi/rfcs draft rpkku",
+			"says": "On our own machines a GitHub App takes over what a workflow does now, deploying a repository on its webhooks as a vendor's integration does; what it does first stays open in the draft RFC rpkku",
 			"waits": "author",
 			"holds": {
 				"owes": "the App and where its key is kept, after call-v2-credential and caller-gate"
