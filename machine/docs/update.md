@@ -24,8 +24,8 @@ rollback. An accepted run cannot change its path. A running system whose pointer
 the run; one not recorded yet is realized and switched to again before it is recorded, as /boot may
 name another generation.
 
-HTTPS is rustls on aws-lc-rs, or on ring where `machine.update.tls = "ring"` is set, for a board
-whose CPU fails aws-lc's entropy source, RFC cbtjl.
+HTTPS is rustls on aws-lc-rs, or on graviola where `machine.update.tls = "graviola"` is set, for a
+board whose CPU fails aws-lc's entropy source, RFC w9eah.
 
 A different system is realized from the public NixOS cache and the bucket, requiring signatures from
 their trusted Nix keys. The global substituters stay unchanged. This command sets `max-jobs` to zero

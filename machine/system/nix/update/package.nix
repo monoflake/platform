@@ -25,7 +25,7 @@ let
     inherit src;
     cargoExtraArgs =
       "--locked -p machine-update"
-      + lib.optionalString (tls == "ring") " --no-default-features --features ring";
+      + lib.optionalString (tls == "graviola") " --no-default-features --features graviola";
     # harmonia's crates share one git checkout, fetched as a derivation a cache can serve.
     outputHashes."git+https://github.com/nix-community/harmonia?tag=harmonia-v3.3.0#1424ae3f4e4218782f6ecd2714f989a7a1798bbc" =
       "sha256-Q25ZdQ47e3SR/pUf/l9TrmEXvdW9eGSd9Vk3njnXbms=";

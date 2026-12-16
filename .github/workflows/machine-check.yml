@@ -39,14 +39,14 @@ jobs:
       - name: Clippy
         run: mise run rust:clippy
 
-      - name: Clippy with ring
-        run: mise run rust:clippy --ring
+      - name: Clippy with graviola
+        run: mise run rust:clippy --graviola
 
       - name: Test
         run: mise run rust:test
 
-      - name: Test with ring
-        run: mise run rust:test --ring
+      - name: Test with graviola
+        run: mise run rust:test --graviola
 
       - name: Doctests
         run: mise run rust:doc

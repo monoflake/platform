@@ -55,7 +55,7 @@
           ];
           machine.update.package =
             self.packages.${pkgs.stdenv.hostPlatform.system}.${
-              if config.machine.update.tls == "ring" then "machine-update-ring" else "machine-update"
+              if config.machine.update.tls == "graviola" then "machine-update-graviola" else "machine-update"
             };
         };
 
@@ -157,9 +157,9 @@
         machine-update = pkgs.callPackage ./system/nix/update/package.nix {
           craneLib = crane.mkLib pkgs;
         };
-        machine-update-ring = pkgs.callPackage ./system/nix/update/package.nix {
+        machine-update-graviola = pkgs.callPackage ./system/nix/update/package.nix {
           craneLib = crane.mkLib pkgs;
-          tls = "ring";
+          tls = "graviola";
         };
       });
 

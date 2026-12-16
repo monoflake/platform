@@ -119,10 +119,10 @@ in
         tls = mkOption {
           type = types.enum [
             "aws-lc-rs"
-            "ring"
+            "graviola"
           ];
           default = "aws-lc-rs";
-          description = "HTTPS's crypto provider for the update path, ring on a CPU aws-lc's entropy source aborts on.";
+          description = "HTTPS's crypto provider for the update path, graviola on a CPU aws-lc's entropy source aborts on.";
         };
         bucket = mkOption {
           type = types.nullOr types.nonEmptyStr;

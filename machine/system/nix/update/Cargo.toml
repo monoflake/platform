@@ -1,7 +1,7 @@
 [package]
 name = "machine-update"
 description = "A machine's signed updates, its system and its driver taken from the bucket's pointers"
-version = "0.1.9"
+version = "0.1.10"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
@@ -22,12 +22,12 @@ path = "src/bin/rollback.rs"
 name = "machine-update-nudge"
 path = "src/bin/nudge.rs"
 
-# HTTPS's crypto provider, aws-lc-rs unless only ring is asked for, decided by the author on
-# 2026-10-31, RFC cbtjl; with both on, aws-lc-rs is the one installed.
+# HTTPS's crypto provider, aws-lc-rs unless only graviola is asked for, RFC cbtjl, graviola where
+# ring stood by the author's word of 2026-12-16; with both on, aws-lc-rs is the one installed.
 [features]
 default = ["aws-lc-rs"]
 aws-lc-rs = ["rustls/aws_lc_rs"]
-ring = ["rustls/ring"]
+graviola = ["dep:rustls-graviola"]
 
 [dependencies]
 async-compression = { version = "0.4.54", features = ["tokio", "zstd"] }
@@ -44,6 +44,7 @@ hex = "0.4.3"
 machine-update-abort = { path = "abort" }
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "stream", "http2"] }
 rustls = { version = "0.23.49", default-features = false, features = ["std", "tls12"] }
+rustls-graviola = { version = "0.4.6", optional = true }
 rustix = { version = "1.1.6", features = ["fs"] }
 rusty-s3 = "0.12.0"
 serde = { version = "1.0.230", features = ["derive"] }
