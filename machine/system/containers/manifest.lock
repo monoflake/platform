@@ -3,31 +3,31 @@
 # update. Its sources are monoflake/platform and monoflake/platform.
 source = "monoflake/platform"
 
-# https://github.com/monoflake/platform/releases/tag/2026.11.23
+# https://github.com/monoflake/platform/releases/tag/runtime-2026.12.15
 [workerd]
-version = "1.20261121.1"
-release = "2026.11.23"
+version = "1.20261210.1"
+release = "runtime-2026.12.15"
 
 [workerd.x86_64-linux]
-url = "https://github.com/monoflake/runtime/releases/download/2026.11.23/workerd-1.20261121.1-linux-x86_64.tar"
-sha256 = "b0a49c76179385d99d2ec5360ea3a9b9eac09145125f0569291f5971709fe245"
+url = "https://github.com/monoflake/platform/releases/download/runtime-2026.12.15/workerd-1.20261210.1-linux-x86_64.tar"
+sha256 = "a73da5497f0c966dc25a022fa0f26f635abbec62f6cb83ac75e50eaa82dcb4e0"
 
 [workerd.aarch64-linux]
-url = "https://github.com/monoflake/runtime/releases/download/2026.11.23/workerd-1.20261121.1-linux-aarch64.tar"
-sha256 = "d6d919984387d1fd1c81b9879010294029b80f8ac4be22971583d654a37be8c9"
+url = "https://github.com/monoflake/platform/releases/download/runtime-2026.12.15/workerd-1.20261210.1-linux-aarch64.tar"
+sha256 = "2c43af044fb12d03a48ac4a6d884ed5722bcecd987cbba61a439297ecdde4cb6"
 
-# https://github.com/monoflake/platform/releases/tag/2026.11.23
+# https://github.com/monoflake/platform/releases/tag/runtime-2026.12.07
 [wasmtime]
-version = "51.0.0"
-release = "2026.11.23"
+version = "51.0.1"
+release = "runtime-2026.12.07"
 
 [wasmtime.x86_64-linux]
-url = "https://github.com/monoflake/runtime/releases/download/2026.11.23/wasmtime-51.0.0-linux-x86_64.tar"
-sha256 = "b1d1c70f4dcd9462f27c3bf14c9e26839700e65d359e123aa1323b093e179b0f"
+url = "https://github.com/monoflake/platform/releases/download/runtime-2026.12.07/wasmtime-51.0.1-linux-x86_64.tar"
+sha256 = "59e24378beb7fa618d0757101ff0da821d0fe8d23d885809a615d7b3e00a1e6f"
 
 [wasmtime.aarch64-linux]
-url = "https://github.com/monoflake/runtime/releases/download/2026.11.23/wasmtime-51.0.0-linux-aarch64.tar"
-sha256 = "a0d9dc247a90603a723d7cfc5aa847d5f9eaba50226158117f6bad52379fd41a"
+url = "https://github.com/monoflake/platform/releases/download/runtime-2026.12.07/wasmtime-51.0.1-linux-aarch64.tar"
+sha256 = "1470343cd4e5b84bd16bee8d49a782c881b26b44e77eb54a0790aae0516c3018"
 
 # https://github.com/monoflake/driver/releases/tag/2026.11.02
 [driver-machine]

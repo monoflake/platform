@@ -1,6 +1,6 @@
 {
 	"name": "@monoflake/runner",
-	"version": "0.1.3",
+	"version": "0.1.4",
 	"private": true,
 	"license": "MIT OR Apache-2.0",
 	"type": "module",
@@ -9,7 +9,7 @@
 		"@monoflake/codec": "workspace:*",
 		"@monoflake/envelope": "workspace:*",
 		"@monoflake/host": "workspace:*",
-		"@noble/curves": "2.4.0",
-		"@noble/hashes": "2.4.0"
+		"@noble/curves": "2.5.0",
+		"@noble/hashes": "2.5.0"
 	}
 }

@@ -8,7 +8,9 @@ compile_error!("machine-update needs the aws-lc-rs or the ring feature");
 pub fn install() {
 	#[cfg(feature = "aws-lc-rs")]
 	let provider = rustls::crypto::aws_lc_rs::default_provider();
+	// rustls deprecates ring for its lack of post-quantum groups, kept here as RFC cbtjl chose it.
 	#[cfg(all(feature = "ring", not(feature = "aws-lc-rs")))]
+	#[allow(deprecated)]
 	let provider = rustls::crypto::ring::default_provider();
 	// A second call finds one installed already, which is the same provider.
 	let _ = provider.install_default();

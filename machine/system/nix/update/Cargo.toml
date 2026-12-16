@@ -1,7 +1,7 @@
 [package]
 name = "machine-update"
 description = "A machine's signed updates, its system and its driver taken from the bucket's pointers"
-version = "0.1.8"
+version = "0.1.9"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
@@ -30,9 +30,9 @@ aws-lc-rs = ["rustls/aws_lc_rs"]
 ring = ["rustls/ring"]
 
 [dependencies]
-async-compression = { version = "0.4.51", features = ["tokio", "zstd"] }
-bytes = "1.12.1"
-flate2 = "1.1.10"
+async-compression = { version = "0.4.54", features = ["tokio", "zstd"] }
+bytes = "1.12.2"
+flate2 = "1.1.11"
 futures-util = "0.3.34"
 harmonia-protocol.workspace = true
 harmonia-store-nar-info.workspace = true
@@ -43,21 +43,21 @@ harmonia-utils-signature.workspace = true
 hex = "0.4.3"
 machine-update-abort = { path = "abort" }
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "stream", "http2"] }
-rustls = { version = "0.23.46", default-features = false, features = ["std", "tls12"] }
+rustls = { version = "0.23.49", default-features = false, features = ["std", "tls12"] }
 rustix = { version = "1.1.6", features = ["fs"] }
-rusty-s3 = "0.11.0"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
-sha2 = "0.10"
-ssh-key = { version = "0.6.7", features = ["ed25519", "std"] }
-tar = "0.4.46"
+rusty-s3 = "0.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11"
+ssh-key = { version = "0.7.0", features = ["ed25519", "std"] }
+tar = "0.4.47"
 thiserror = "2.0.21"
 time = { version = "0.3.55", features = ["parsing", "formatting", "macros"] }
-tokio = { version = "1.54.1", features = ["rt", "macros", "net", "io-util", "fs", "process", "time", "sync"] }
+tokio = { version = "1.54.2", features = ["rt", "macros", "net", "io-util", "fs", "process", "time", "sync"] }
 tokio-util = "0.7.20"
-url = "2.5.8"
-zbus = { version = "6.2.0", default-features = false, features = ["tokio", "proxy"] }
+url = "2.5.9"
+zbus = { version = "6.6.0", default-features = false, features = ["tokio", "proxy"] }
 
 [dev-dependencies]
 tempfile = "3.27.0"
-tokio = { version = "1.54.1", features = ["test-util"] }
+tokio = { version = "1.54.2", features = ["test-util"] }

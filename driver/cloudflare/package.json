@@ -1,6 +1,6 @@
 {
 	"name": "@monoflake/driver-cloudflare",
-	"version": "0.1.17",
+	"version": "0.1.18",
 	"private": true,
 	"license": "MIT OR Apache-2.0",
 	"type": "module",
@@ -12,6 +12,6 @@
 		"@monoflake/keys": "link:../../code/libs/keys"
 	},
 	"devDependencies": {
-		"wrangler": "4.164.0"
+		"wrangler": "4.173.1"
 	}
 }

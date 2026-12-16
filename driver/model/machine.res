@@ -56,7 +56,7 @@ let driver: Made.driver = {
       language: #rust,
       as_: "objects on the machine's file system",
       uses: ["envelope*"],
-      takes: [rust("rusqlite", "0.43"), rust("blake3", "1"), rust("serde_json", "1")],
+      takes: [rust("rusqlite", "0.44"), rust("blake3", "1"), rust("serde_json", "1")],
       samples: [
         "../tests/kinds/objects/listing.json",
         "../tests/kinds/objects/ranges.json",
@@ -72,7 +72,7 @@ let driver: Made.driver = {
       language: #rust,
       as_: "SQLite on a volume",
       uses: ["envelope*"],
-      takes: [rust("rusqlite", "0.43"), rust("serde_json", "1"), rust("blake3", "1")],
+      takes: [rust("rusqlite", "0.44"), rust("serde_json", "1"), rust("blake3", "1")],
       samples: [
         "../tests/kinds/databases/statements.json",
         "../tests/kinds/databases/batches.json",
