@@ -26,5 +26,5 @@
   #   override = "/var/lib/driver-machine/dev/driver-machine";
   #   bindings = [ "/var/lib/secrets/binding" ];
   # };
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

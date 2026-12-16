@@ -56,7 +56,9 @@ let
     assert disabled.machine.nudge.expiry == null;
     assert !(disabled.users.users ? nudge);
     assert !(disabled.users.groups ? nudge);
-    assert disabled.security.polkit == off.security.polkit;
+    # Its rule and switch alone, as the whole set holds options NixOS has removed.
+    assert disabled.security.polkit.enable == off.security.polkit.enable;
+    assert disabled.security.polkit.extraConfig == off.security.polkit.extraConfig;
     assert !lib.hasInfix "update-now@" disabled.security.polkit.extraConfig;
     assert user.isSystemUser;
     assert !user.isNormalUser;

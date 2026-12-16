@@ -2,7 +2,7 @@
 
 **The OS is the latest stable release, what it takes newer is nixos-unstable's, and a named
 exception is nixpkgs-unstable's**. The flake's `nixpkgs` input follows the release channel,
-`nixos-26.05`, and builds the system. `unstable`, `nixos-unstable` as `pkgs.unstable`, is where
+`nixos-26.11`, and builds the system. `unstable`, `nixos-unstable` as `pkgs.unstable`, is where
 software newer than the release comes from by default, RFC vr5lw: containerd, the runtimes,
 btrfs-progs and the maintenance tools. `latest`, `nixpkgs-unstable` as `pkgs.latest`, takes only
 what the author names, and that is Tailscale alone: it is the network layer and tracks the newest
